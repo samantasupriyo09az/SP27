@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import FlowerShower from './components/FlowerShower';
+import Home from './pages/Home';
+import Schedule from './pages/Schedule';
+import Magazine from './pages/Magazine';
+import Gallery from './pages/Gallery';
+import Announcements from './pages/Announcements';
+import Teams from './pages/Teams';
+import Alumni from './pages/Alumni';
+import Venue from './pages/Venue';
+import History from './pages/History';
+
+const pages = {
+  home: [Home, 'Saraswati Puja IITB'],
+  schedule: [Schedule, 'Schedule · Saraswati Puja IITB'],
+  magazine: [Magazine, 'Swar o Lipi · Saraswati Puja IITB'],
+  gallery: [Gallery, 'Gallery · Saraswati Puja IITB'],
+  announcements: [Announcements, 'Announcements · Saraswati Puja IITB'],
+  teams: [Teams, 'Teams · Saraswati Puja IITB'],
+  history: [History, 'History · Saraswati Puja IITB'],
+  'alumni-connect': [Alumni, 'Alumni Connect · Saraswati Puja IITB'],
+  venue: [Venue, 'Venue · Saraswati Puja IITB'],
+};
+
+// Pages are addressed as #schedule, #gallery … so the site works on any static
+// host (GitHub Pages, Netlify, IITB web space) with no server rewrites.
+function readRoute() {
+  const h = window.location.hash.replace(/^#\/?/, '');
+  return pages[h] ? h : 'home';
+}
+
+export default function App() {
+  const [route, setRoute] = useState(readRoute);
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(readRoute());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const [Page, title] = pages[route];
+  useEffect(() => { document.title = title; }, [title]);
+
+  return (
+    <>
+      <FlowerShower />
+      <Header route={route} />
+      <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
+        <Page />
+      </main>
+      <Footer />
+    </>
+  );
+}
