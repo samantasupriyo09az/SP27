@@ -43,8 +43,9 @@ export default function Gallery() {
           {photos.length > 0 ? (
             <div className="photo-grid">
               {photos.map((p, i) => (
-                <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`${t('Open photo')}: ${p.alt}`}>
+                <button key={p.src} type="button" className={p.credit ? 'has-credit' : undefined} onClick={() => setOpen(i)} aria-label={`${t('Open photo')}: ${p.alt}${p.credit ? `, © ${p.credit}` : ''}`}>
                   <img src={p.thumb || p.src} alt={p.alt} loading="lazy" />
+                  {p.credit && <span className="ph-credit">© {p.credit}</span>}
                 </button>
               ))}
             </div>
@@ -74,6 +75,7 @@ export default function Gallery() {
       {open >= 0 && photos[open] && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={photos[open].alt} onClick={() => setOpen(-1)}>
           <img src={photos[open].src} alt={photos[open].alt} onClick={(e) => e.stopPropagation()} />
+          {photos[open].credit && <p className="lb-credit" onClick={(e) => e.stopPropagation()}>{t('Photo')} © {photos[open].credit}</p>}
           <div className="lb-bar" onClick={(e) => e.stopPropagation()}>
             <button type="button" aria-label={t('Previous photo')} onClick={() => setOpen((i) => (i - 1 + photos.length) % photos.length)}>‹</button>
             <button type="button" aria-label={t('Next photo')} onClick={() => setOpen((i) => (i + 1) % photos.length)}>›</button>

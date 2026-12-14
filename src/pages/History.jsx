@@ -1,6 +1,6 @@
 import { PageHead, Ext } from '../components/common';
 import RitualIcon from '../components/RitualIcon';
-import { history, gallery, magazine, pastTeams, currentTeam, lastYear, contact, event } from '../data/site';
+import { history, gallery, magazine, pastTeams, currentTeam, lastYear, contact, event, forms } from '../data/site';
 import { useSite } from '../i18n';
 
 // The timeline is built from what the site already has on record for each year:
@@ -75,7 +75,9 @@ export default function History() {
               <>
                 <p>{t('We are still putting together the story of the first pujas on campus: who started them, where Ma was first welcomed, and how the celebration grew. If you were part of the early years, or have photographs from them, we would love to hear from you.')}</p>
                 <div className="btns">
-                  <a className="btn btn-red" href={`mailto:${contact.email}?subject=${encodeURIComponent('Memories of Saraswati Puja at IIT Bombay')}`}>{t('Share your memories')}</a>
+                  {forms.memories
+                    ? <Ext className="btn btn-red" href={forms.memories}>{t('Share your memories')}</Ext>
+                    : <a className="btn btn-red" href={`mailto:${contact.email}?subject=${encodeURIComponent('Memories of Saraswati Puja at IIT Bombay')}`}>{t('Share your memories')}</a>}
                   <a className="btn btn-line" href="#alumni-connect">{t('Alumni Connect')}</a>
                 </div>
               </>

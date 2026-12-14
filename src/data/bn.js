@@ -405,6 +405,9 @@ const bn = {
   'Students, faculty, staff, families and alumni can all contribute — in Bengali, English or any language you dream in.': 'ছাত্রছাত্রী, অধ্যাপক, কর্মী, তাঁদের পরিবার ও প্রাক্তনী, সবাই লিখতে পারেন — বাংলায়, ইংরেজিতে বা যে ভাষায় আপনি স্বপ্ন দেখেন।',
   'Submissions open': 'লেখা জমা চলছে',
   'Submit your work': 'লেখা জমা দিন',
+  'Pujo 2022': 'পুজো ২০২২',
+  'Registration is closed for this year.': 'এ বছরের নাম নথিভুক্তি বন্ধ হয়ে গেছে।',
+  'Both evenings have cultural programmes. Registration for performers is closed for this year, but do come and enjoy the evenings with us.': 'দুই সন্ধ্যাতেই সাংস্কৃতিক অনুষ্ঠান থাকছে। এ বছরের শিল্পীদের নাম নথিভুক্তি বন্ধ হয়ে গেছে, তবে সন্ধ্যাগুলো উপভোগ করতে অবশ্যই আসবেন।',
 };
 
 export default bn;

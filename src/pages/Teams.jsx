@@ -1,6 +1,7 @@
 import { PageHead, art, initials } from '../components/common';
-import { currentTeam, pastTeams, teamPhoto } from '../data/site';
+import { currentTeam, pastTeams, teamPhoto, memberPhotos } from '../data/site';
 import { useSite } from '../i18n';
+import Warli from '../components/Warli';
 
 export default function Teams() {
   const { t } = useSite();
@@ -31,13 +32,15 @@ export default function Teams() {
               <h3>{t('President')}</h3>
               <p>{currentTeam.president}</p>
             </div>
+            {memberPhotos[currentTeam.president] && <img className="lead-photo" src={memberPhotos[currentTeam.president]} alt={currentTeam.president} width="104" height="104" />}
           </div>
           {currentTeam.groups.map((g) => (
-            <div className="team" key={g.role}>
+            <div className="team has-warli" key={g.role}>
+              <Warli role={g.role} />
               <h3>{t(g.role)}</h3>
               <ul className="people">
                 {g.people.map((p) => (
-                  <li className="person" key={p}><span className="av" aria-hidden="true">{initials(p)}</span>{p}</li>
+                  <li className="person" key={p}>{memberPhotos[p] ? <img className="av av-photo" src={memberPhotos[p]} alt="" width="56" height="56" loading="lazy" /> : <span className="av" aria-hidden="true">{initials(p)}</span>}{p}</li>
                 ))}
               </ul>
             </div>
