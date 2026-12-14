@@ -11,6 +11,7 @@ import Teams from './pages/Teams';
 import Alumni from './pages/Alumni';
 import Venue from './pages/Venue';
 import History from './pages/History';
+import { useSite } from './i18n';
 
 const pages = {
   home: [Home, 'Saraswati Puja IITB'],
@@ -32,6 +33,7 @@ function readRoute() {
 }
 
 export default function App() {
+  const { t } = useSite();
   const [route, setRoute] = useState(readRoute);
 
   useEffect(() => {
@@ -44,7 +46,8 @@ export default function App() {
   }, []);
 
   const [Page, title] = pages[route];
-  useEffect(() => { document.title = title; }, [title]);
+  const shownTitle = route === 'home' ? t('Saraswati Puja IITB') : `${t(title.split(' · ')[0])} · ${t('Saraswati Puja IITB')}`;
+  useEffect(() => { document.title = shownTitle; }, [shownTitle]);
 
   return (
     <>

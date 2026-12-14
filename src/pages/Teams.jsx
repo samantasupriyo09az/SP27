@@ -1,11 +1,14 @@
 import { PageHead, art, initials } from '../components/common';
 import { currentTeam, pastTeams, teamPhoto } from '../data/site';
+import { useSite } from '../i18n';
 
 export default function Teams() {
+  const { t } = useSite();
+  const tr = t;
   return (
     <>
-      <PageHead bn="আমাদের দল" title={`The ${currentTeam.year} committee`} seal>
-        The students, faculty and staff who put the puja together, and the teams who did it before us.
+      <PageHead bn="আমাদের দল" title={t('The {year} committee', { year: currentTeam.year })} seal>
+        {t('The students, faculty and staff who put the puja together, and the teams who did it before us.')}
       </PageHead>
 
       <figure className="wrap team-photo">
@@ -17,7 +20,7 @@ export default function Teams() {
           height={teamPhoto.h}
           alt={teamPhoto.alt}
         />
-        <figcaption className="small">The Saraswati Puja 2026 family.</figcaption>
+        <figcaption className="small">{t('The Saraswati Puja {year} family.', { year: 2026 })}</figcaption>
       </figure>
 
       <section className="band">
@@ -25,13 +28,13 @@ export default function Teams() {
           <div className="team lead">
             <img src={art.alpanaWhite} alt="" aria-hidden="true" />
             <div>
-              <h3>President</h3>
+              <h3>{t('President')}</h3>
               <p>{currentTeam.president}</p>
             </div>
           </div>
           {currentTeam.groups.map((g) => (
             <div className="team" key={g.role}>
-              <h3>{g.role}</h3>
+              <h3>{t(g.role)}</h3>
               <ul className="people">
                 {g.people.map((p) => (
                   <li className="person" key={p}><span className="av" aria-hidden="true">{initials(p)}</span>{p}</li>
@@ -43,14 +46,14 @@ export default function Teams() {
       </section>
 
       <section className="wrap" style={{ maxWidth: 960 }}>
-        <h2 className="h2" style={{ marginBottom: 12 }}>Past committees</h2>
+        <h2 className="h2" style={{ marginBottom: 12 }}>{t('Past committees')}</h2>
         {pastTeams.map((t, i) => (
           <details className="past" key={t.year} open={i === 0}>
-            <summary>Saraswati Puja {t.year}</summary>
+            <summary>{tr('Saraswati Puja {year}', { year: t.year })}</summary>
             <table className="ptable">
               <tbody>
                 {t.rows.map(([role, names]) => (
-                  <tr key={role}><th scope="row">{role}</th><td>{names}</td></tr>
+                  <tr key={role}><th scope="row">{tr(role)}</th><td>{names}</td></tr>
                 ))}
               </tbody>
             </table>

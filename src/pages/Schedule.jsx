@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageHead, art, Ext } from '../components/common';
 import RitualIcon from '../components/RitualIcon';
 import { schedule, event, announcements, culturalProgramme } from '../data/site';
+import { useSite } from '../i18n';
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[d]);
@@ -33,6 +34,8 @@ function useNow(ms = 30000) {
 }
 
 function LiveStrip({ events, now, current, next }) {
+  const { t, n, isBn, time } = useSite();
+  const nm = (x) => (isBn ? x.bn : x.name);
   const first = events[0];
   const last = events[events.length - 1];
   let body;
@@ -40,28 +43,30 @@ function LiveStrip({ events, now, current, next }) {
     const ms = first.start - now;
     const days = Math.floor(ms / 86400e3);
     const hours = Math.floor((ms % 86400e3) / 3600e3);
-    const left = days > 0 ? `${days} day${days === 1 ? '' : 's'}` : `${hours} hour${hours === 1 ? '' : 's'}`;
+    const left = isBn
+      ? (days > 0 ? `${n(days)} দিন` : `${n(hours)} ঘণ্টা`)
+      : (days > 0 ? `${days} day${days === 1 ? '' : 's'}` : `${hours} hour${hours === 1 ? '' : 's'}`);
     body = (
       <>
-        <span className="ls-tag">Coming up</span>
-        <span>Puja begins in <b>{left}</b> · Thursday 11 February, 7:00 AM</span>
+        <span className="ls-tag">{t('Coming up')}</span>
+        <span>{isBn ? <>পূজা শুরু হতে বাকি <b>{left}</b> · বৃহস্পতিবার ১১ ফেব্রুয়ারি, সকাল ৭:০০</> : <>Puja begins in <b>{left}</b> · Thursday 11 February, 7:00 AM</>}</span>
       </>
     );
   } else if (now >= last.end) {
     body = (
       <>
-        <span className="ls-tag">Thank you</span>
-        <span>Saraswati Puja {event.year} is over. See you next year!</span>
+        <span className="ls-tag">{t('Thank you')}</span>
+        <span>{t('Saraswati Puja {year} is over. See you next year!', { year: event.year })}</span>
       </>
     );
   } else {
     body = (
       <>
         {current.length > 0 && (
-          <span><span className="ls-tag live">Now</span> <b>{current.map((c) => c.name).join(' and ')}</b></span>
+          <span><span className="ls-tag live">{t('Now')}</span> <b>{current.map(nm).join(t(' and '))}</b></span>
         )}
         {next && (
-          <span><span className="ls-tag">Up next</span> <b>{next.name}</b> at {next.time}{next.dayId !== current[0]?.dayId ? ` (${next.dayLabel})` : ''}</span>
+          <span><span className="ls-tag">{t('Up next')}</span> <b>{nm(next)}</b>{isBn ? ', ' : ' at '}{time(next.time)}{next.dayId !== current[0]?.dayId ? ` (${t(next.dayLabel)})` : ''}</span>
         )}
       </>
     );
@@ -89,6 +94,7 @@ function googleCalendarUrl(events) {
 }
 
 function CulturalBox({ reg }) {
+  const { t, n, isBn, time } = useSite();
   const dlg = useRef(null);
   const [which, setWhich] = useState('all'); // 'all' or the index of one evening
   const evenings = culturalProgramme.evenings;
@@ -112,18 +118,18 @@ function CulturalBox({ reg }) {
     <>
       <div className="panel dark cult-box">
         <img className="deco" src={art.alpanaGold} alt="" aria-hidden="true" />
-        <span className="cult-bn" lang="bn">সাংস্কৃতিক অনুষ্ঠানসূচি</span>
-        <h2 className="h2">Cultural programme schedule</h2>
-        <p className="cult-text">{culturalProgramme.intro}</p>
+        {!isBn && <span className="cult-bn" lang="bn">সাংস্কৃতিক অনুষ্ঠানসূচি</span>}
+        <h2 className="h2">{t('Cultural programme schedule')}</h2>
+        <p className="cult-text">{t(culturalProgramme.intro)}</p>
         <div className="cult-times">
           {evenings.map((e, i) => (
             <button key={e.day} type="button" onClick={() => open(i)} aria-haspopup="dialog">
-              <b>{e.day}</b> {e.date.split(' ').slice(1).join(' ')} · {e.start}
+              <b>{t(e.day)}</b> {t(e.date.split(' ').slice(1).join(' '))} · {time(e.start)}
             </button>
           ))}
         </div>
         <button type="button" className="cult-cta" onClick={() => open('all')} aria-haspopup="dialog">
-          See the full programme <span aria-hidden="true">→</span>
+          {t('See the full programme')} <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -137,41 +143,41 @@ function CulturalBox({ reg }) {
         <div className="cult-inner">
           <header className="cult-head">
             <div>
-              <p className="cult-bn" lang="bn">সাংস্কৃতিক অনুষ্ঠানসূচি</p>
+              {!isBn && <p className="cult-bn" lang="bn">সাংস্কৃতিক অনুষ্ঠানসূচি</p>}
               <h2 className="h2" id="cult-title">
-                Cultural programme schedule{which !== 'all' && <span className="cult-which"> · {evenings[which].day}</span>}
+                {t('Cultural programme schedule')}{which !== 'all' && <span className="cult-which"> · {t(evenings[which].day)}</span>}
               </h2>
-              <p>{culturalProgramme.intro} Lake Side Community Hall.</p>
+              <p>{t(culturalProgramme.intro)} {t(event.venue)}{isBn ? '।' : '.'}</p>
             </div>
-            <button type="button" className="cult-close" onClick={close} aria-label="Close">×</button>
+            <button type="button" className="cult-close" onClick={close} aria-label={t('Close')}>×</button>
           </header>
           {shown.map((e) => (
             <section key={e.day} className="cult-eve">
-              <h3><span className="cult-day">{e.day}</span> {e.date} <span className="cult-start">from {e.start}</span></h3>
-              <p className="cult-eve-bn" lang="bn">{e.bn}</p>
+              <h3><span className="cult-day">{t(e.day)}</span> {t(e.date)} <span className="cult-start">{isBn ? `${time(e.start)} থেকে` : `from ${e.start}`}</span></h3>
+              {!isBn && <p className="cult-eve-bn" lang="bn">{e.bn}</p>}
               {e.items.length > 0 ? (
                 <ol className="cult-list">
                   {e.items.map((it, i) => (
                     <li key={i}>
-                      <span className="cl-time">{it.time || ''}</span>
-                      <span className="cl-main"><b>{it.title}</b>{it.by && <span className="cl-by">{it.by}</span>}</span>
-                      <span className="cl-kind-wrap">{it.kind && <span className="cl-kind">{it.kind}</span>}</span>
+                      <span className="cl-time">{it.time ? time(it.time) : ''}</span>
+                      <span className="cl-main"><b>{t(it.title)}</b>{it.by && <span className="cl-by">{t(it.by)}</span>}</span>
+                      <span className="cl-kind-wrap">{it.kind && <span className="cl-kind">{t(it.kind)}</span>}</span>
                     </li>
                   ))}
                 </ol>
               ) : (
-                <p className="cult-soon">Running order coming soon. It will be announced after registrations close.</p>
+                <p className="cult-soon">{t('Running order coming soon. It will be announced after registrations close.')}</p>
               )}
             </section>
           ))}
           {which !== 'all' && (
             <button type="button" className="cult-all" onClick={() => { setWhich('all'); dlg.current?.scrollTo(0, 0); }}>
-              See both evenings →
+              {t('See both evenings')} →
             </button>
           )}
           {reg.length > 0 && (
             <div className="cult-foot">
-              {reg.map((r) => <Ext key={r.id} className="btn btn-gold" href={r.link.url}>{r.title}</Ext>)}
+              {reg.map((r) => <Ext key={r.id} className="btn btn-gold" href={r.link.url}>{t(r.title)}</Ext>)}
             </div>
           )}
         </div>
@@ -181,6 +187,7 @@ function CulturalBox({ reg }) {
 }
 
 export default function Schedule() {
+  const { t, n, isBn, time } = useSite();
   const reg = announcements.filter((a) => a.status === 'open' && a.link);
   const events = useMemo(timeline, []);
   const now = useNow();
@@ -192,24 +199,24 @@ export default function Schedule() {
 
   return (
     <>
-      <PageHead bn="অনুষ্ঠানসূচি" title="Schedule">
-        {event.dates} · {event.venue}. {schedule.note}
+      <PageHead bn="অনুষ্ঠানসূচি" title={t('Schedule')}>
+        {t(event.dates)} · {t(event.venue)}{isBn ? '।' : '.'} {t(schedule.note)}
       </PageHead>
 
       <section className="band sched-top">
         <div className="wrap">
           <LiveStrip events={events} now={now} current={current} next={next} />
           <div className="sched-bar">
-            <div className="day-jump" role="group" aria-label="Go to a day">
+            <div className="day-jump" role="group" aria-label={t('Go to a day')}>
               {schedule.days.map((d) => (
                 <button key={d.id} type="button" onClick={() => jump(d.id)}>
-                  <b>{d.label}</b> <span>{d.day} Feb</span>
+                  <b>{t(d.label)}</b> <span>{isBn ? `${n(d.day.split(' ')[1])} ফেব্রু` : `${d.day} Feb`}</span>
                 </button>
               ))}
             </div>
             <div className="sched-actions">
-              <Ext className="btn btn-line cal-btn" href={googleCalendarUrl(events)}><span aria-hidden="true">📅</span><span className="cal-pre">Add to </span>Google Calendar</Ext>
-              <button type="button" className="btn btn-line" onClick={() => window.print()}>Print</button>
+              <Ext className="btn btn-line cal-btn" href={googleCalendarUrl(events)}><span aria-hidden="true">📅</span>{isBn ? <>গুগল ক্যালেন্ডার<span className="cal-pre">-এ যোগ করুন</span></> : <><span className="cal-pre">Add to </span>Google Calendar</>}</Ext>
+              <button type="button" className="btn btn-line" onClick={() => window.print()}>{t('Print')}</button>
             </div>
           </div>
         </div>
@@ -225,10 +232,10 @@ export default function Schedule() {
                 <span className="medal-n" lang="bn">{toBn(d.day.split(' ')[1])}</span>
                 <span className="medal-m" lang="bn">ফেব্রুয়ারি</span>
               </div>
-              <p className="sday-label">{d.label} · {WEEKDAY[d.day.split(' ')[0]]}</p>
-              <h2 className="h2" id={`${d.id}-h`}>{d.title}</h2>
-              <p className="bn-display" lang="bn">{d.bnTitle}</p>
-              <p className="sday-date">{d.day.split(' ')[1]} {d.month} {event.year}</p>
+              <p className="sday-label">{t(d.label)} · {t(WEEKDAY[d.day.split(' ')[0]])}</p>
+              <h2 className="h2" id={`${d.id}-h`}>{isBn ? d.bnTitle : d.title}</h2>
+              {!isBn && <p className="bn-display" lang="bn">{d.bnTitle}</p>}
+              <p className="sday-date">{n(d.day.split(' ')[1])} {t(d.month)} {n(event.year)}</p>
             </header>
 
             <ol className="tl">
@@ -238,14 +245,14 @@ export default function Schedule() {
                 const nextHere = next?.key === key;
                 return (
                   <li key={key} className={`tl-item${nowHere ? ' is-now' : ''}${nextHere ? ' is-next' : ''}`}>
-                    <span className="tl-time">{it.time}</span>
+                    <span className="tl-time">{time(it.time)}</span>
                     <span className="tl-node"><RitualIcon name={it.icon} /></span>
                     <div className="tl-card">
-                      {nowHere && <span className="tl-badge live">Now</span>}
-                      {nextHere && !nowHere && <span className="tl-badge">Up next</span>}
-                      <h3>{it.name}</h3>
-                      <p className="tl-bn" lang="bn">{it.bn}</p>
-                      {it.note && <p className="tl-note">{it.note}</p>}
+                      {nowHere && <span className="tl-badge live">{t('Now')}</span>}
+                      {nextHere && !nowHere && <span className="tl-badge">{t('Up next')}</span>}
+                      <h3>{isBn ? it.bn : it.name}</h3>
+                      <p className="tl-bn" lang={isBn ? 'en' : 'bn'}>{isBn ? it.name : it.bn}</p>
+                      {it.note && <p className="tl-note">{t(it.note)}</p>}
                     </div>
                   </li>
                 );

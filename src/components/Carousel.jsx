@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { art } from './common';
+import { useSite } from '../i18n';
 
 const SLIDE_MS = 5500;       // how long each photo stays
 
@@ -17,6 +18,7 @@ const DRIFT = [
  * focus or when scrolled away. Swipe, arrow keys, the progress bars and buttons all work.
  */
 export default function Carousel({ items, label }) {
+  const { t, isBn } = useSite();
   const n = items.length;
   const [index, setIndex] = useState(0);
   const [prev, setPrev] = useState(-1);
@@ -101,10 +103,10 @@ export default function Carousel({ items, label }) {
       <div className="wrap">
         <div className="gallery">
         {/* Soft peeks of the previous and next photos (desktop) */}
-        <button type="button" className="peek prev" onClick={() => goTo(index - 1)} aria-label={`Previous photo: ${items[(index - 1 + n) % n].en}`} tabIndex={-1}>
+        <button type="button" className="peek prev" onClick={() => goTo(index - 1)} aria-label={`${t('Previous photo')}: ${t(items[(index - 1 + n) % n].en)}`} tabIndex={-1}>
           <img src={items[(index - 1 + n) % n].src} alt="" />
         </button>
-        <button type="button" className="peek next" onClick={() => goTo(index + 1)} aria-label={`Next photo: ${items[(index + 1) % n].en}`} tabIndex={-1}>
+        <button type="button" className="peek next" onClick={() => goTo(index + 1)} aria-label={`${t('Next photo')}: ${t(items[(index + 1) % n].en)}`} tabIndex={-1}>
           <img src={items[(index + 1) % n].src} alt="" />
         </button>
 
@@ -128,20 +130,20 @@ export default function Carousel({ items, label }) {
                 <img className={fill ? 'photo fill' : 'photo fit'} src={m.src} alt={`${m.en}: ${m.note}`} draggable="false" />
                 <figcaption className="over">
                   <b lang="bn">{m.bn}</b>
-                  <span><strong>{m.en}.</strong> {m.note}</span>
+                  <span>{!isBn && <><strong>{m.en}.</strong> </>}{t(m.note)}</span>
                 </figcaption>
               </figure>
             );
           })}
 
-          <div className="bars" role="group" aria-label="Choose a photo">
+          <div className="bars" role="group" aria-label={t('Choose a photo')}>
             {items.map((m, i) => (
               <button
                 key={m.src}
                 type="button"
                 className={i < index ? 'bar done' : i === index ? 'bar now' : 'bar'}
                 onClick={() => goTo(i)}
-                aria-label={`Photo ${i + 1}: ${m.en}`}
+                aria-label={`${t('Photo')} ${i + 1}: ${t(m.en)}`}
                 aria-current={i === index ? 'true' : undefined}
               >
                 {i === index && (
@@ -158,10 +160,10 @@ export default function Carousel({ items, label }) {
 
 
           <div className="tools">
-            <button type="button" onClick={() => setOpen(index)} aria-label="View photo full size">
+            <button type="button" onClick={() => setOpen(index)} aria-label={t('View photo full size')}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
             </button>
-            <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} aria-pressed={!playing}>
+            <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? t('Pause slideshow') : t('Play slideshow')} aria-pressed={!playing}>
               {playing
                 ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
                 : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" className="fill" /></svg>}
@@ -170,10 +172,10 @@ export default function Carousel({ items, label }) {
         </div>
         </div>
 
-        <button type="button" className="nav-arrow prev" onClick={() => goTo(index - 1)} aria-label="Previous photo">
+        <button type="button" className="nav-arrow prev" onClick={() => goTo(index - 1)} aria-label={t('Previous photo')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <button type="button" className="nav-arrow next" onClick={() => goTo(index + 1)} aria-label="Next photo">
+        <button type="button" className="nav-arrow next" onClick={() => goTo(index + 1)} aria-label={t('Next photo')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
         </div>
@@ -186,12 +188,12 @@ export default function Carousel({ items, label }) {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={big.en} onClick={() => setOpen(-1)}>
           <figure className="lb-fig" onClick={(e) => e.stopPropagation()}>
             <img src={big.src} alt={`${big.en}: ${big.note}`} />
-            <figcaption><b lang="bn">{big.bn}</b> · {big.en}. {big.note}</figcaption>
+            <figcaption><b lang="bn">{big.bn}</b> · {!isBn && <>{big.en}. </>}{t(big.note)}</figcaption>
           </figure>
           <div className="lb-bar" onClick={(e) => e.stopPropagation()}>
-            <button type="button" aria-label="Previous photo" onClick={() => setOpen((i) => (i - 1 + n) % n)}>‹</button>
-            <button type="button" aria-label="Next photo" onClick={() => setOpen((i) => (i + 1) % n)}>›</button>
-            <button type="button" aria-label="Close" onClick={() => setOpen(-1)}>×</button>
+            <button type="button" aria-label={t('Previous photo')} onClick={() => setOpen((i) => (i - 1 + n) % n)}>‹</button>
+            <button type="button" aria-label={t('Next photo')} onClick={() => setOpen((i) => (i + 1) % n)}>›</button>
+            <button type="button" aria-label={t('Close')} onClick={() => setOpen(-1)}>×</button>
           </div>
         </div>
       )}

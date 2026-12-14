@@ -5,8 +5,10 @@ import { AnnouncementRow, DayRows } from '../components/blocks';
 import InteractiveMap from '../components/InteractiveMap';
 import Carousel from '../components/Carousel';
 import { event, mantra, lastYear, announcements, schedule, venue, gallery, moments, familyPhotos } from '../data/site';
+import { useSite } from '../i18n';
 
 function Hero() {
+  const { t, n, isBn } = useSite();
   const left = useCountdown();
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -14,27 +16,27 @@ function Hero() {
         <div className="hero-text">
           <p className="om"><span className="om-seal"><Logo color="#B01E23" label="" /></span>ওঁ সরস্বত্যৈ নমঃ</p>
           <h1 id="hero-title">সরস্বতী পূজা <span>{event.yearBn}</span></h1>
-          <p className="sub">Saraswati Puja at IIT Bombay</p>
+          <p className="sub">{t('Saraswati Puja at IIT Bombay')}</p>
           <div className="chips">
-            <div className="chip"><small>Dates</small><b>{event.dates}</b></div>
-            <div className="chip"><small>Venue</small><b>{event.venue}</b></div>
+            <div className="chip"><small>{t('Dates')}</small><b>{t(event.dates)}</b></div>
+            <div className="chip"><small>{t('Venue')}</small><b>{t(event.venue)}</b></div>
             {left ? (
-              <div className="chip countdown" role="timer" aria-label={`Saraswati Puja in ${left.d} days`}>
-                <small>Saraswati Puja in</small>
+              <div className="chip countdown" role="timer" aria-label={t('Saraswati Puja in {d} days', { d: left.d })}>
+                <small>{t('Saraswati Puja in')}</small>
                 <span className="count" aria-hidden="true">
-                  <span><b>{left.d}</b><i>days</i></span>
-                  <span><b>{String(left.h).padStart(2, '0')}</b><i>hrs</i></span>
-                  <span><b>{String(left.m).padStart(2, '0')}</b><i>min</i></span>
-                  <span><b>{String(left.s).padStart(2, '0')}</b><i>sec</i></span>
+                  <span><b>{n(left.d)}</b><i>{t('days')}</i></span>
+                  <span><b>{n(String(left.h).padStart(2, '0'))}</b><i>{t('hrs')}</i></span>
+                  <span><b>{n(String(left.m).padStart(2, '0'))}</b><i>{t('min')}</i></span>
+                  <span><b>{n(String(left.s).padStart(2, '0'))}</b><i>{t('sec')}</i></span>
                 </span>
               </div>
             ) : (
-              <div className="chip countdown"><small>শুভ সরস্বতী পূজা</small><span className="count"><b>Puja is here</b></span></div>
+              <div className="chip countdown"><small>শুভ সরস্বতী পূজা</small><span className="count"><b>{t('Puja is here')}</b></span></div>
             )}
           </div>
           <div className="btns">
-            <a className="btn btn-gold hero-cta" href="#schedule">See the schedule</a>
-            <a className="hero-ghost" href="#venue">Find the pandal →</a>
+            <a className="btn btn-gold hero-cta" href="#schedule">{t('See the schedule')}</a>
+            <a className="hero-ghost" href="#venue">{t('Find the pandal')} →</a>
           </div>
         </div>
         <div className="darshan">
@@ -52,7 +54,7 @@ function Hero() {
                 alt="Ma Saraswati, garlanded in marigold and dressed in a red-and-gold sari, holding her veena, with her swan at her feet, inside a golden arch at Saraswati Puja 2026"
               />
             </div>
-            <figcaption className="arch-cap"><span lang="bn">মা সরস্বতী</span> · Puja 2026</figcaption>
+            <figcaption className="arch-cap"><span lang="bn">মা সরস্বতী</span> · {t('Puja {year}', { year: 2026 })}</figcaption>
           </figure>
           <div className="arch-base" aria-hidden="true"><Paar thin /></div>
           <img className="darshan-palash" src={art.palash} alt="" aria-hidden="true" />
@@ -67,6 +69,7 @@ const tileColors = ['#E3B98A', '#FCE7A6', '#F6B80F', '#B01E23'];
 const tileLight = [true, false, false, true];
 
 export default function Home() {
+  const { t, n, isBn } = useSite();
   const shown = announcements.slice(0, 3);
   // Memories on the home page: the four latest years (2026, 2025, 2024, 2023).
   const tiles = gallery.slice(0, 4);
@@ -85,25 +88,25 @@ export default function Home() {
         <div className="wrap moments-head">
           <div>
             <p className="bn-display" lang="bn">পূজার মুহূর্ত</p>
-            <h2 className="h2" id="moments-title">Moments from Puja 2026</h2>
+            <h2 className="h2" id="moments-title">{t('Moments from Puja {year}', { year: 2026 })}</h2>
           </div>
-          <a href="#gallery" style={{ fontWeight: 700 }}>See the full album →</a>
+          <a href="#gallery" style={{ fontWeight: 700 }}>{t('See the full album')} →</a>
         </div>
-        <Carousel items={moments} label="Moments from Saraswati Puja 2026" />
+        <Carousel items={moments} label={t('Moments from Puja {year}', { year: 2026 })} />
       </section>
 
       <section className="band">
         <div className="wrap stats">
           <div>
-            <h2 className="h2">Last Saraswati Puja, the whole campus came home</h2>
-            <p className="lede" style={{ marginTop: 10 }}>Last year’s puja at the {event.venue}, by the numbers.</p>
+            <h2 className="h2">{t('Last Saraswati Puja, the whole campus came home')}</h2>
+            <p className="lede" style={{ marginTop: 10 }}>{t('Last year’s puja at the {venue}, by the numbers.', { venue: t(event.venue) })}</p>
           </div>
           <div className="stat-row">
             {lastYear.map((s) => (
               <div className="stat" key={s.label}>
-                <div className="n">{s.value}</div>
-                <b>{s.label}</b>
-                <span lang="bn">{s.bn}</span>
+                <div className="n">{n(s.value)}</div>
+                <b>{isBn ? s.bn : s.label}</b>
+                {!isBn && <span lang="bn">{s.bn}</span>}
               </div>
             ))}
           </div>
@@ -112,15 +115,15 @@ export default function Home() {
 
       <section className="wrap two" style={{ paddingBottom: 'clamp(40px, 6vw, 80px)' }}>
         <div className="panel ann-panel">
-          <h2 className="h2">Announcements</h2>
+          <h2 className="h2">{t('Announcements')}</h2>
           <ul className="rows">{shown.map((a) => <AnnouncementRow key={a.id} a={a} />)}</ul>
-          <a className="go" href="#announcements" style={{ fontWeight: 700, display: 'inline-block', marginTop: 12 }}>All announcements →</a>
+          <a className="go" href="#announcements" style={{ fontWeight: 700, display: 'inline-block', marginTop: 12 }}>{t('All announcements')} →</a>
         </div>
         <div className="panel dark days-panel">
-          <h2 className="h2">Two days of puja</h2>
+          <h2 className="h2">{t('Two days of puja')}</h2>
           <DayRows days={schedule.days} compact />
-          <p style={{ marginTop: 14, fontSize: 15, color: '#E3B98A' }}>{schedule.note}</p>
-          <a className="btn btn-gold hero-cta" href="#schedule" style={{ marginTop: 16 }}>Full schedule</a>
+          <p style={{ marginTop: 14, fontSize: 15, color: '#E3B98A' }}>{t(schedule.note)}</p>
+          <a className="btn btn-gold hero-cta" href="#schedule" style={{ marginTop: 16 }}>{t('Full schedule')}</a>
         </div>
       </section>
 
@@ -142,8 +145,8 @@ export default function Home() {
         </div>
         <div className="wrap family-text">
           <p className="bn-display" lang="bn">আমাদের পরিবার</p>
-          <h2 className="h2" id="family-title">The people behind the puja</h2>
-          <a className="btn btn-gold hero-cta" href="#teams">Meet the team</a>
+          <h2 className="h2" id="family-title">{t('The people behind the puja')}</h2>
+          <a className="btn btn-gold hero-cta" href="#teams">{t('Meet the team')}</a>
         </div>
       </section>
 
@@ -153,9 +156,9 @@ export default function Home() {
           <div className="gal-head">
             <div>
               <p className="bn-display" lang="bn">স্মৃতির পাতা</p>
-              <h2 className="h2">Memories</h2>
+              <h2 className="h2">{t('Memories')}</h2>
             </div>
-            <a href="#gallery" style={{ fontWeight: 700 }}>Open the gallery →</a>
+            <a href="#gallery" style={{ fontWeight: 700 }}>{t('Open the gallery')} →</a>
           </div>
           <div className="mosaic">
             {tiles.map((g, i) => {
@@ -165,7 +168,7 @@ export default function Home() {
                   {photo
                     ? <img src={photo.thumb || photo.src} alt={photo.alt} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: photo.pos || 'center 35%' }} />
                     : <img className="pat" src={tileLight[i] ? art.alpanaWhite : art.alpanaRed} alt="" />}
-                  <span>Puja {g.year}</span>
+                  <span>{t('Puja {year}', { year: g.year })}</span>
                 </a>
               );
             })}
@@ -178,27 +181,27 @@ export default function Home() {
           <img className="vc-alpana vc-bl" src={art.alpanaRed} alt="" aria-hidden="true" />
           <img className="vc-alpana vc-tr" src={art.alpanaRed} alt="" aria-hidden="true" />
           <div className="venue-text">
-            <p className="eyebrow">Location &amp; directions</p>
-            <h2 className="h2">Find the pandal</h2>
-            <p className="venue-addr">{event.venueFull}</p>
+            <p className="eyebrow">{t('Location & directions')}</p>
+            <h2 className="h2">{t('Find the pandal')}</h2>
+            <p className="venue-addr">{t(event.venueFull)}</p>
             <ul className="dir-list">
               <li>
                 <span className="dir-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2.1" /><path d="M12.5 8.5L10.5 14l3.5 3 .8 4.5M10.5 14L8.5 21M12.5 8.5L8 10.5 7 14M12.5 8.5l2.2 3.3 3 .9" /></svg>
                 </span>
-                <div><b>On foot</b><p>{venue.walking}</p></div>
+                <div><b>{t('On foot')}</b><p>{t(venue.walking)}</p></div>
               </li>
               <li>
                 <span className="dir-ico" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M5 17h14v-4l-2-5H7l-2 5v4z" /><path d="M5 13h14" /><circle cx="8" cy="17" r="2" /><circle cx="16" cy="17" r="2" /></svg>
                 </span>
-                <div><b>By car</b><p>{venue.car}</p></div>
+                <div><b>{t('By car')}</b><p>{t(venue.car)}</p></div>
               </li>
             </ul>
             <div className="btns">
-              <a className="btn btn-line" href="#venue">Venue details</a>
-              <a className="btn btn-red" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-              <a className="text-link" href="./photos/venue-map.jpg" target="_blank" rel="noopener noreferrer">Printable map ↓</a>
+              <a className="btn btn-line" href="#venue">{t('Venue details')}</a>
+              <a className="btn btn-red" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">{t('Open in Google Maps')}</a>
+              <a className="text-link" href="./photos/venue-map.jpg" target="_blank" rel="noopener noreferrer">{t('Printable map')} ↓</a>
             </div>
           </div>
           <InteractiveMap actions={false} />

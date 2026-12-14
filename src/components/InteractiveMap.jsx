@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { event } from '../data/site';
+import { useSite } from '../i18n';
 
 /*
  * Interactive route map for Lakeside Community Hall.
@@ -99,6 +100,7 @@ const ROUTE_INFO = {
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export default function InteractiveMap({ actions = true }) {
+  const { t } = useSite();
   const [show, setShow] = useState({ vehicle: true, walking: true });
   const [sel, setSel] = useState({ type: 'place', id: 'hall' });
   const [vb, setVb] = useState(FRAME);
@@ -239,7 +241,7 @@ export default function InteractiveMap({ actions = true }) {
                 className={cls}
                 role="button"
                 tabIndex={0}
-                aria-label={p.name}
+                aria-label={t(p.name)}
                 aria-pressed={active}
                 onClick={() => focus(p)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focus(p); } }}
@@ -269,36 +271,36 @@ export default function InteractiveMap({ actions = true }) {
             );
           })}
         </svg>
-        <div className="mp-seg" role="group" aria-label="Show routes">
+        <div className="mp-seg" role="group" aria-label={t('Show routes')}>
           <button type="button" className="veh" aria-pressed={show.vehicle} onClick={() => toggle('vehicle')}>
-            <span className="key" aria-hidden="true" /><span>Vehicle<span className="xl"> route</span></span>
+            <span className="key" aria-hidden="true" /><span>{t('Vehicle')}<span className="xl"> {t('route')}</span></span>
           </button>
           <button type="button" className="walk" aria-pressed={show.walking} onClick={() => toggle('walking')}>
-            <span className="key" aria-hidden="true" /><span>Walking<span className="xl"> routes</span></span>
+            <span className="key" aria-hidden="true" /><span>{t('Walking')}<span className="xl"> {t('routes')}</span></span>
           </button>
         </div>
-        <div className="mp-zoom" role="group" aria-label="Zoom">
-          <button type="button" onClick={() => zoom(1.4)} aria-label="Zoom in">+</button>
-          <button type="button" onClick={() => zoom(1 / 1.4)} aria-label="Zoom out" disabled={!zoomed}>−</button>
-          <button type="button" onClick={() => setVb(FRAME)} aria-label="Show the whole map" disabled={!zoomed}>⤢</button>
+        <div className="mp-zoom" role="group" aria-label={t('Zoom')}>
+          <button type="button" onClick={() => zoom(1.4)} aria-label={t('Zoom in')}>+</button>
+          <button type="button" onClick={() => zoom(1 / 1.4)} aria-label={t('Zoom out')} disabled={!zoomed}>−</button>
+          <button type="button" onClick={() => setVb(FRAME)} aria-label={t('Show the whole map')} disabled={!zoomed}>⤢</button>
         </div>
-        {zoomed && <p className="mp-hint" aria-hidden="true">Drag to move around</p>}
+        {zoomed && <p className="mp-hint" aria-hidden="true">{t('Drag to move around')}</p>}
       </div>
 
       <div className="mp-info" aria-live="polite">
         <div>
-          <h3>{info.name}</h3>
-          <p>{info.note}</p>
+          <h3>{t(info.name)}</h3>
+          <p>{t(info.note)}</p>
         </div>
         {actions && (
           <div className="mp-actions">
-            <a className="btn btn-red" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-            <a className="btn btn-line" href="./photos/venue-map.jpg" target="_blank" rel="noopener noreferrer">Printable map</a>
+            <a className="btn btn-red" href={event.mapsUrl} target="_blank" rel="noopener noreferrer">{t('Open in Google Maps')}</a>
+            <a className="btn btn-line" href="./photos/venue-map.jpg" target="_blank" rel="noopener noreferrer">{t('Printable map')}</a>
           </div>
         )}
       </div>
       </div>
-      <p className="mp-credit">Ctrl + scroll to zoom · Map data © OpenStreetMap contributors</p>
+      <p className="mp-credit">{t('Ctrl + scroll to zoom')} · {t('Map data © OpenStreetMap contributors')}</p>
     </div>
   );
 }

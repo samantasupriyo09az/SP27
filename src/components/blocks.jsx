@@ -1,42 +1,46 @@
 import { useState } from 'react';
 import { Ext, art } from './common';
 import { contact, forms } from '../data/site';
+import { useSite } from '../i18n';
 
-const statusLabel = { open: 'Open', past: 'Done', soon: 'Coming soon' };
+const statusLabel = { open: 'Open', past: 'Done', soon: 'Coming soon', closed: 'Closed' };
 
-function splitWhen(a) {
+function splitWhen(a, t, n, isBn) {
   if (a.date) {
     const d = new Date(a.date + 'T00:00:00');
-    return { big: String(d.getDate()), sm: d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) };
+    return { big: n(d.getDate()), sm: isBn ? n(d.toLocaleDateString('bn-IN', { month: 'short', year: 'numeric' })) : d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) };
   }
-  if (a.status === 'open') return { big: 'Open', sm: 'now' };
-  return { big: 'Soon', sm: '' };
+  if (a.status === 'open') return { big: t('Open'), sm: t('now') };
+  if (a.status === 'closed') return { big: t('Closed'), sm: '' };
+  return { big: t('Soon'), sm: '' };
 }
 
 export function AnnouncementRow({ a }) {
-  const w = splitWhen(a);
+  const { t, n, isBn } = useSite();
+  const w = splitWhen(a, t, n, isBn);
   return (
     <li className="row">
       <div className="when"><span className="big">{w.big}</span><span className="sm">{w.sm}</span></div>
       <div>
-        <span className={`tag ${a.status}`}>{a.kind} · {statusLabel[a.status]}</span>
-        <h3>{a.title}</h3>
-        <p>{a.when !== 'Open now' && a.when !== 'To be announced' && <><b>{a.when}.</b> </>}{a.body}</p>
-        {a.link && <Ext className="go" href={a.link.url}>{a.link.label} →</Ext>}
+        <span className={`tag ${a.status}`}>{t(a.kind)} · {t(statusLabel[a.status])}</span>
+        <h3>{t(a.title)}</h3>
+        <p>{a.when && a.when !== 'Open now' && a.when !== 'To be announced' && <><b>{t(a.when)}.</b> </>}{t(a.body)}</p>
+        {a.link && <Ext className="go" href={a.link.url}>{t(a.link.label)} →</Ext>}
       </div>
     </li>
   );
 }
 
 export function DayRows({ days, compact = false }) {
+  const { t, n, isBn } = useSite();
   return (
     <ul className="rows">
       {days.map((d) => (
         <li className="row" key={d.day}>
-          <div className="when"><span className="big">{d.day}</span><span className="sm">{d.month}</span></div>
+          <div className="when"><span className="big">{isBn ? n(d.day.split(' ')[1]) : d.day}</span><span className="sm">{isBn ? `${t(d.day.split(' ')[0])}, ${t(d.month)}` : d.month}</span></div>
           <div>
-            {!compact && <h3>{d.title}</h3>}
-            <p style={{ lineHeight: 1.7 }}>{d.items.map((i) => i.name).join(' · ')}</p>
+            {!compact && <h3>{t(d.title)}</h3>}
+            <p style={{ lineHeight: 1.7 }}>{d.items.map((i) => (isBn ? i.bn : i.name)).join(' · ')}</p>
           </div>
         </li>
       ))}
@@ -45,23 +49,24 @@ export function DayRows({ days, compact = false }) {
 }
 
 export function UpiBox() {
+  const { t, isBn } = useSite();
   const [copied, setCopied] = useState('');
   async function copy() {
     try {
       await navigator.clipboard.writeText(contact.upi);
-      setCopied('Copied');
+      setCopied(t('Copied'));
     } catch {
-      setCopied('Select and copy the ID');
+      setCopied(t('Select and copy the ID'));
     }
     setTimeout(() => setCopied(''), 2500);
   }
   return (
     <div className="upi">
-      <span>UPI ID</span>
+      <span>{t('UPI ID')}</span>
       <code>{contact.upi}</code>
-      <button type="button" className="copy" onClick={copy}>{copied || 'Copy'}</button>
+      <button type="button" className="copy" onClick={copy}>{copied || t('Copy')}</button>
       <span className="small" role="status" aria-live="polite" style={{ flexBasis: '100%' }}>
-        After paying, upload the screenshot through the <Ext href={forms.alumni}>Alumni Connect form</Ext>.
+        {t('After paying, upload the screenshot through the')} <Ext href={forms.alumni}>{t('Alumni Connect form')}</Ext>{isBn ? ' ব্যবহার করে আপলোড করুন।' : '.'}
       </span>
     </div>
   );

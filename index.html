@@ -11,6 +11,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla&family=Tiro+Devanagari+Sanskrit&family=Hind+Siliguri:wght@400;500;600;700&display=swap" />
+      <script>
+      // Apply the visitor's saved theme and language before the page paints.
+      try {
+        var th = localStorage.getItem('sp-theme');
+        if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"><p style="padding:24px;font-family:sans-serif">সরস্বতী পূজা · Saraswati Puja @ IIT Bombay — loading…</p></div>

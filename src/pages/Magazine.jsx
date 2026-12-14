@@ -1,55 +1,57 @@
 import { PageHead, art, Ext } from '../components/common';
 import { magazine, forms, contact } from '../data/site';
+import { useSite } from '../i18n';
 
 export default function Magazine() {
+  const { t, n } = useSite();
   return (
     <>
-      <PageHead bn={magazine.name} title="Swar o Lipi, our Bengali magazine" logo={{ src: art.swarolipi, alt: 'Swar o Lipi logo' }}>
-        Published with the Saraswati Puja at IIT Bombay since 2023: stories, poems, memories of pujas past and digital art.
+      <PageHead bn={magazine.name} title={t('Swar o Lipi, our Bengali magazine')} logo={{ src: art.swarolipi, alt: t('Swar o Lipi logo') }}>
+        {t('Published with the Saraswati Puja at IIT Bombay since 2023: stories, poems, memories of pujas past and digital art.')}
       </PageHead>
 
       <section className="band">
         <div className="wrap">
-          <h2 className="h2" style={{ marginBottom: 20 }}>Five editions, one every Saraswati Puja</h2>
+          <h2 className="h2" style={{ marginBottom: 20 }}>{t('Five editions, one every Saraswati Puja')}</h2>
           <ol className="editions">
             {magazine.editions.map((e) => (
               <li key={e.n} className={e.current ? 'edition current' : 'edition'}>
-                <div className="y">{e.year}</div>
-                <b>{e.n} edition{e.current ? ' · this year' : ''}</b>
-                <p>{e.text}</p>
-                {e.link && <Ext href={e.link}>Read it →</Ext>}
+                <div className="y">{n(e.year)}</div>
+                <b>{t(`${e.n} edition`)}{e.current ? ` · ${t('this year')}` : ''}</b>
+                <p>{t(e.text)}</p>
+                {e.link && <Ext href={e.link}>{t('Read it')} →</Ext>}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="mag band">
-        <div className="wrap">
-          <div className="mag-art" aria-hidden="true"><img src={art.doyat} alt="" /></div>
-          <div>
-            <p className="kicker">5th edition · launches on puja day</p>
+      <section className="mag">
+        <div className="wrap mag-grid">
+          <div className="mag-art mag-logo"><img src={art.swarolipi} alt={t('Swar o Lipi logo')} width="131" height="131" /></div>
+          <div className="mag-copy">
+            <p className="kicker">{t('5th edition · launches on puja day')}</p>
             <h2 lang="bn">লিখুন, আঁকুন</h2>
-            <p className="body">Students, faculty, staff, families and alumni can all contribute — in Bengali, English or any language you dream in. The call for this year’s submissions, with its theme and deadline, will appear on the Announcements page.</p>
+            <p className="body">{t('Students, faculty, staff, families and alumni can all contribute — in Bengali, English or any language you dream in.')}</p>
+            <p className="mag-deadline"><span>{t('Submissions open')}</span><b>{t('Last date: 10 January 2027')}</b></p>
             <div className="btns">
-              <Ext className="btn btn-gold" href={magazine.site}>Visit swarolipi.com</Ext>
-              <Ext className="btn btn-line" href={magazine.pastFolder}>Past editions</Ext>
+              <Ext className="btn btn-gold hero-cta" href={forms.magazine}>{t('Submit your work')}</Ext>
+              <Ext className="btn mag-ghost" href={magazine.site}>{t('Visit swarolipi.com')}</Ext>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap two">
-          <div className="panel">
-            <h2 className="h2">Send your work</h2>
-            <p style={{ marginBottom: 16 }}>When submissions open, the link below will take you to the form. Alumni can also send memories through it.</p>
-            <Ext className="btn btn-red" href={forms.magazine}>Submission form</Ext>
-          </div>
-          <div className="panel">
-            <h2 className="h2">Editorial team</h2>
-            <p style={{ marginBottom: 6 }}><b>{magazine.editor}</b>, magazine lead for 2027</p>
-            <p>Write to <a href={`mailto:${contact.magazineEmail}`}>{contact.magazineEmail}</a></p>
+      <section className="band ed-band">
+        <div className="wrap">
+          <div className="panel ed-panel">
+            <img className="ed-alpana ed-l" src={art.alpanaRed} alt="" aria-hidden="true" />
+            <img className="ed-alpana ed-r" src={art.alpanaRed} alt="" aria-hidden="true" />
+            <div className="ed-text">
+              <h2 className="h2">{t('Editorial team')}</h2>
+              <p><b>{magazine.editor}</b>, {t('magazine lead for {year}', { year: 2027 })}</p>
+            </div>
+            <a className="ed-mail" href={`mailto:${contact.magazineEmail}`}><span>{t('Write to')}</span> {contact.magazineEmail}</a>
           </div>
         </div>
       </section>

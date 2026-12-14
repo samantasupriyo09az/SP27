@@ -34,9 +34,19 @@ export const lastYear = [
   { value: '2', label: 'evenings of culture', bn: 'সাংস্কৃতিক সন্ধ্যা' },
 ];
 
-// status: 'past' | 'open' | 'soon'
+// status: 'past' | 'open' | 'soon' | 'closed'
 // Newest first: the home page shows the first three.
 export const announcements = [
+  {
+    id: 'magazine-5',
+    kind: 'Magazine',
+    date: '2026-12-14',
+    when: 'Last date: 10 January 2027',
+    title: 'Swar o Lipi, 5th edition — call for submissions',
+    body: 'Send your stories, poems, memories and art for this year’s edition.',
+    link: { label: 'Submit on Google Forms', url: 'https://forms.gle/pGQW2GQxMcrTMGZMA' },
+    status: 'open',
+  },
   {
     id: 'decoration-meeting',
     kind: 'Meeting',
@@ -68,18 +78,10 @@ export const announcements = [
   {
     id: 'cultural-reg',
     kind: 'Registration',
-    when: 'To be announced',
+    when: '',
     title: 'Cultural programme and other registrations',
-    body: 'Song, dance, recitation and other registrations will be posted here.',
-    status: 'soon',
-  },
-  {
-    id: 'magazine-5',
-    kind: 'Magazine',
-    when: 'To be announced',
-    title: 'Swar o Lipi, 5th edition — call for submissions',
-    body: 'Stories, poems, memories and art for this year’s edition. Details coming soon.',
-    status: 'soon',
+    body: 'We are not accepting any more responses. Registration closed.',
+    status: 'closed',
   },
 ];
 
@@ -142,21 +144,20 @@ export const magazine = {
   name: 'স্বর ও লিপি',
   nameEn: 'Swar o Lipi',
   site: 'https://www.swarolipi.com/',
-  pastFolder: 'https://drive.google.com/drive/folders/1VMCAgcqdJCG8KfdwFQrwfV0FugWUZU8u?usp=sharing',
   editor: 'Swarnila Panigrahi',
   editions: [
     { n: '1st', year: 2023, text: 'The inaugural edition, born with the puja’s cultural festival.' },
     { n: '2nd', year: 2024, text: 'The second edition.' },
-    { n: '3rd', year: 2025, text: 'Released digitally on puja day.', link: 'https://drive.google.com/drive/folders/1VMCAgcqdJCG8KfdwFQrwfV0FugWUZU8u?usp=sharing' },
+    { n: '3rd', year: 2025, text: 'Released digitally on puja day.' },
     { n: '4th', year: 2026, text: 'Theme “যা ইচ্ছে তাই” — anything you like. Released 23 January 2026.' },
-    { n: '5th', year: 2027, text: 'Launching on puja day, 11 February 2027. Call for submissions coming soon.', current: true },
+    { n: '5th', year: 2027, text: 'Launching on puja day, 11 February 2027. Submissions open until 10 January 2027.', current: true },
   ],
 };
 
 export const forms = {
   joinTeam: 'https://forms.gle/32e3BGRRwrBNnXVj6',
   alumni: 'https://docs.google.com/forms/d/e/1FAIpQLSeLOkagSITxrcQOebH1VlKJw-yORj5pm0BaBftmVqINMaZj2Q/viewform',
-  magazine: 'https://docs.google.com/forms/d/e/1FAIpQLSd9Qj1OKSvw6RTLgbfna3_r8PM3xnR-2FT8jtVuI9ezMllkpw/viewform',
+  magazine: 'https://forms.gle/pGQW2GQxMcrTMGZMA',
   cultural: 'https://docs.google.com/forms/d/e/1FAIpQLSdsDJnK9l-FJb6wuKFksMnTil3dRPFruEOYyqn2By1pfWghNg/viewform',
 };
 
@@ -234,7 +235,7 @@ export const familyPhotos = [
 // Add photos per year: { src: './photos/2026/anjali.jpg', thumb: './photos/2026/anjali-small.jpg', alt: 'Pushpanjali' }
 // Put the files in public/photos/<year>/. `thumb` is optional (a smaller copy for the grid).
 export const gallery = [
-  { year: 2026, link: 'https://docs.google.com/spreadsheets/d/1UAJ_WEOiWVqmubUGfsj4hqQpFsjFAZsu9sMdFpHfl5k/edit?gid=0#gid=0', linkLabel: '2026 memories', photos: [
+  { year: 2026, link: 'https://docs.google.com/spreadsheets/d/1UAJ_WEOiWVqmubUGfsj4hqQpFsjFAZsu9sMdFpHfl5k/edit?gid=0#gid=0', linkLabel: '2026 memories', courtesy: 'Arijit Das Adhikary', photos: [
     // The first four 2026 photos were all of Ma Saraswati in the pandal; only the clearest one is kept.
     { src: './photos/2026/pratima.jpg', thumb: './photos/2026/pratima-thumb.jpg', alt: 'Ma Saraswati with her veena and swan, Saraswati Puja 2026' },
     ...album2026.slice(2),
@@ -254,7 +255,7 @@ export const gallery = [
     { src: './photos/2025/pujo-2025-10.jpg', thumb: './photos/2025/thumbs/pujo-2025-10.jpg', alt: 'Volunteers carrying Ma Saraswati' },
     { src: './photos/2025/pujo-2025-11.jpg', thumb: './photos/2025/thumbs/pujo-2025-11.jpg', alt: 'Ma Saraswati on the truck for bisarjan' },
   ] },
-  { year: 2024, link: 'https://1drv.ms/f/c/b4a270fbcc1c11d6/IgAaHaE4C1_HQYiz6zzFNy-PAU-qhleukoNPdmMZ5MKX8OE', linkLabel: 'Pujo 2024', photos: [
+  { year: 2024, link: 'https://1drv.ms/f/c/b4a270fbcc1c11d6/IgAaHaE4C1_HQYiz6zzFNy-PAU-qhleukoNPdmMZ5MKX8OE', linkLabel: 'Pujo 2024', courtesy: 'Arijit Das Adhikary', photos: [
     { src: './photos/2024/pujo-2024-01.jpg', thumb: './photos/2024/thumbs/pujo-2024-01.jpg', pos: 'center 52%', alt: 'Ma Saraswati in white and silver, with marigold garlands, Puja 2024' },
     { src: './photos/2024/pujo-2024-02.jpg', thumb: './photos/2024/thumbs/pujo-2024-02.jpg', alt: 'The priest performing the puja before Ma Saraswati' },
     { src: './photos/2024/pujo-2024-03.jpg', thumb: './photos/2024/thumbs/pujo-2024-03.jpg', alt: 'The priest offering flowers at the pratima' },
@@ -262,14 +263,28 @@ export const gallery = [
     { src: './photos/2024/pujo-2024-05.jpg', thumb: './photos/2024/thumbs/pujo-2024-05.jpg', alt: 'A colourful alpana with diyas outside the pandal' },
     { src: './photos/2024/pujo-2024-06.jpg', thumb: './photos/2024/thumbs/pujo-2024-06.jpg', alt: 'Visitors together on puja day' },
   ] },
-  { year: 2023, photos: [] },
-  { year: 2022, credits: ['Ripan Das', 'Trirag Chowdhury', 'Subhankar Datta', 'Parijat Das'], photos: [] },
-  { year: 2021, credits: ['Amlan Barai', 'Sarbajeet Dutta'], photos: [] },
-  { year: 2020, photos: [] },
-  { year: 2019, photos: [] },
-  { year: 2018, photos: [] },
-  { year: 2014, photos: [] },
-  { year: 2013, photos: [] },
+  { year: 2023, link: 'https://1drv.ms/f/c/b4a270fbcc1c11d6/IgANnggUeKCARa9Z7WLzn-_9AQndoQSfJkF9cHlYHFHlQeQ', linkLabel: 'Pujo 2023', courtesy: 'Arijit Das Adhikary', photos: [
+    { src: './photos/2023/pujo-2023-01.jpg', thumb: './photos/2023/thumbs/pujo-2023-01.jpg', alt: 'Ma Saraswati, a close view of the 2023 pratima' },
+    { src: './photos/2023/pujo-2023-02.jpg', thumb: './photos/2023/thumbs/pujo-2023-02.jpg', alt: 'Ma Saraswati with her veena, Puja 2023' },
+    { src: './photos/2023/pujo-2023-03.jpg', thumb: './photos/2023/thumbs/pujo-2023-03.jpg', alt: 'Ma Saraswati garlanded in marigold, seen past a devotee' },
+    { src: './photos/2023/pujo-2023-04.jpg', thumb: './photos/2023/thumbs/pujo-2023-04.jpg', alt: 'Bhog plates laid out in the pandal' },
+    { src: './photos/2023/pujo-2023-05.jpg', thumb: './photos/2023/thumbs/pujo-2023-05.jpg', alt: 'Volunteers serving khichuri bhog' },
+    { src: './photos/2023/pujo-2023-06.jpg', thumb: './photos/2023/thumbs/pujo-2023-06.jpg', alt: 'Bhog being served to visitors' },
+    { src: './photos/2023/pujo-2023-07.jpg', thumb: './photos/2023/thumbs/pujo-2023-07.jpg', alt: 'Singers and musicians on the cultural evening' },
+    { src: './photos/2023/pujo-2023-08.jpg', thumb: './photos/2023/thumbs/pujo-2023-08.jpg', alt: 'A song with harmonium and tabla' },
+    { src: './photos/2023/pujo-2023-09.jpg', thumb: './photos/2023/thumbs/pujo-2023-09.jpg', alt: 'Young actors in crowns on stage' },
+    { src: './photos/2023/pujo-2023-10.jpg', thumb: './photos/2023/thumbs/pujo-2023-10.jpg', alt: 'A scene from the children’s play' },
+    { src: './photos/2023/pujo-2023-11.jpg', thumb: './photos/2023/thumbs/pujo-2023-11.jpg', alt: 'Reciting on stage' },
+    { src: './photos/2023/pujo-2023-12.jpg', thumb: './photos/2023/thumbs/pujo-2023-12.jpg', alt: 'A recitation on the cultural evening' },
+    { src: './photos/2023/pujo-2023-13.jpg', thumb: './photos/2023/thumbs/pujo-2023-13.jpg', alt: 'Two performers in saris on stage' },
+    { src: './photos/2023/pujo-2023-14.jpg', thumb: './photos/2023/thumbs/pujo-2023-14.jpg', alt: 'A solo dance in yellow' },
+    { src: './photos/2023/pujo-2023-15.jpg', thumb: './photos/2023/thumbs/pujo-2023-15.jpg', alt: 'A group dance on the cultural evening' },
+    { src: './photos/2023/pujo-2023-16.jpg', thumb: './photos/2023/thumbs/pujo-2023-16.jpg', alt: 'Dancing among the audience' },
+    { src: './photos/2023/pujo-2023-17.jpg', thumb: './photos/2023/thumbs/pujo-2023-17.jpg', alt: 'An expressive solo dance' },
+    { src: './photos/2023/pujo-2023-18.jpg', thumb: './photos/2023/thumbs/pujo-2023-18.jpg', alt: 'A singer with a dotara' },
+    { src: './photos/2023/pujo-2023-19.jpg', thumb: './photos/2023/thumbs/pujo-2023-19.jpg', alt: 'On stage at the cultural evening' },
+    { src: './photos/2023/pujo-2023-20.jpg', thumb: './photos/2023/thumbs/pujo-2023-20.jpg', alt: 'Ma Saraswati carried out for bisarjan' },
+  ] },
 ];
 
 export const currentTeam = {
@@ -360,6 +375,16 @@ export const history = {
     { icon: 'music', name: 'Two cultural evenings', bn: 'সাংস্কৃতিক সন্ধ্যা', text: 'Song, dance and drama by the students, faculty and staff of IIT Bombay.' },
     { icon: 'brush', name: 'Swar o Lipi', bn: 'স্বর ও লিপি', text: 'Our Bengali magazine of stories, poems, memories and art, released on puja day since 2023.' },
     { icon: 'waves', name: 'Bisarjan', bn: 'বিসর্জন', text: 'On the second day we bid Ma farewell, after boron and sindoor khela.' },
+  ],
+};
+
+// Website credits, shown at the bottom of every page.
+export const credits = {
+  builtBy: ['Supriyo Samanta', 'Arko Bisui'],
+  thanks: [
+    { name: 'Somdeep Kundu', for: 'the idea' },
+    { name: 'Anwesha', for: 'design' },
+    { name: 'Swarnila Panigrahi', for: 'music' },
   ],
 };
 

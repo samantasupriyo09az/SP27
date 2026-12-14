@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { PageHead, art, Ext } from '../components/common';
 import { gallery } from '../data/site';
+import { useSite } from '../i18n';
 
 export default function Gallery() {
+  const { t, n } = useSite();
   const [year, setYear] = useState(gallery[0].year);
   const [open, setOpen] = useState(-1);
   const g = gallery.find((x) => x.year === year);
@@ -21,27 +23,27 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHead bn="স্মৃতির পাতা" title="Gallery">
-        Every puja from {gallery[gallery.length - 1].year} to {gallery[0].year}, as our photographers saw it.
+      <PageHead bn="স্মৃতির পাতা" title={t('Gallery')}>
+        {t('Every puja from {from} to {to}, as our photographers saw it.', { from: gallery[gallery.length - 1].year, to: gallery[0].year })}
       </PageHead>
       <section className="band">
         <div className="wrap">
-          <div className="years pills" role="group" aria-label="Choose a year">
+          <div className="years pills" role="group" aria-label={t('Choose a year')}>
             {gallery.map((x) => (
               <button key={x.year} type="button" className="pill" aria-pressed={x.year === year} onClick={() => { setYear(x.year); setOpen(-1); }}>
-                {x.year}
+                {n(x.year)}
               </button>
             ))}
           </div>
 
-          <h2 className="h2" style={{ margin: '8px 0 6px' }}>Puja {year}</h2>
-          {g.credits && <p className="small" style={{ marginBottom: 16 }}>Photographs © {g.credits.join(', ')}</p>}
-          {g.courtesy && <p className="small gal-courtesy">Photo courtesy {g.courtesy}</p>}
+          <h2 className="h2" style={{ margin: '8px 0 6px' }}>{t('Puja {year}', { year })}</h2>
+          {g.credits && <p className="small" style={{ marginBottom: 16 }}>{t('Photographs ©')} {g.credits.join(', ')}</p>}
+          {g.courtesy && <p className="small gal-courtesy">{t('Photo courtesy {name}', { name: g.courtesy })}</p>}
 
           {photos.length > 0 ? (
             <div className="photo-grid">
               {photos.map((p, i) => (
-                <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.alt}`}>
+                <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`${t('Open photo')}: ${p.alt}`}>
                   <img src={p.thumb || p.src} alt={p.alt} loading="lazy" />
                 </button>
               ))}
@@ -49,20 +51,20 @@ export default function Gallery() {
           ) : null}
           {photos.length > 0 && g.link && (
             <p className="gal-more">
-              See all photos: <Ext className="btn btn-red" href={g.link}>{g.linkLabel} <span aria-hidden="true">→</span></Ext>
+              {t('See all photos:')} <Ext className="btn btn-red" href={g.link}>{t(g.linkLabel)} <span aria-hidden="true">→</span></Ext>
             </p>
           )}
           {photos.length > 0 ? null : (
             <div className="empty" style={{ marginTop: 12 }}>
               <div className="art" aria-hidden="true"><img src={art.alpanaWhite} alt="" /></div>
               <div>
-                <h3 className="serif" style={{ fontSize: 28, lineHeight: 1.15, marginBottom: 8 }}>The {year} album is being put together</h3>
+                <h3 className="serif" style={{ fontSize: 28, lineHeight: 1.15, marginBottom: 8 }}>{t('The {year} album is being put together', { year })}</h3>
                 <p style={{ marginBottom: 16 }}>
                   {g.link
-                    ? 'Until the photos are added here, the full set is in the shared folder.'
-                    : 'Photos from this year will appear here once the committee uploads them.'}
+                    ? t('Until the photos are added here, the full set is in the shared folder.')
+                    : t('Photos from this year will appear here once the committee uploads them.')}
                 </p>
-                {g.link && <Ext className="btn btn-red" href={g.link}>Open {g.linkLabel}</Ext>}
+                {g.link && <Ext className="btn btn-red" href={g.link}>{t('Open {name}', { name: t(g.linkLabel) })}</Ext>}
               </div>
             </div>
           )}
@@ -73,9 +75,9 @@ export default function Gallery() {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={photos[open].alt} onClick={() => setOpen(-1)}>
           <img src={photos[open].src} alt={photos[open].alt} onClick={(e) => e.stopPropagation()} />
           <div className="lb-bar" onClick={(e) => e.stopPropagation()}>
-            <button type="button" aria-label="Previous photo" onClick={() => setOpen((i) => (i - 1 + photos.length) % photos.length)}>‹</button>
-            <button type="button" aria-label="Next photo" onClick={() => setOpen((i) => (i + 1) % photos.length)}>›</button>
-            <button type="button" aria-label="Close" onClick={() => setOpen(-1)}>×</button>
+            <button type="button" aria-label={t('Previous photo')} onClick={() => setOpen((i) => (i - 1 + photos.length) % photos.length)}>‹</button>
+            <button type="button" aria-label={t('Next photo')} onClick={() => setOpen((i) => (i + 1) % photos.length)}>›</button>
+            <button type="button" aria-label={t('Close')} onClick={() => setOpen(-1)}>×</button>
           </div>
         </div>
       )}
