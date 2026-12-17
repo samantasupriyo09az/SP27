@@ -66,7 +66,7 @@ export function UpiBox() {
       <code>{contact.upi}</code>
       <button type="button" className="copy" onClick={copy}>{copied || t('Copy')}</button>
       <span className="small" role="status" aria-live="polite" style={{ flexBasis: '100%' }}>
-        {t('After paying, upload the screenshot through the')} <Ext href={forms.alumni}>{t('Alumni Connect form')}</Ext>{isBn ? ' ব্যবহার করে আপলোড করুন।' : '.'}
+        <b>{t('After paying, upload the screenshot through the')} <Ext href={forms.alumni}>{t('Alumni Connect form')}</Ext>{isBn ? ' ব্যবহার করে আপলোড করুন।' : '.'}</b>
       </span>
     </div>
   );

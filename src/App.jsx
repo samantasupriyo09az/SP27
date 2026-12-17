@@ -10,6 +10,7 @@ import Announcements from './pages/Announcements';
 import Teams from './pages/Teams';
 import Alumni from './pages/Alumni';
 import Venue from './pages/Venue';
+import Sponsorship from './pages/Sponsorship';
 import History from './pages/History';
 import { useSite } from './i18n';
 
@@ -23,6 +24,7 @@ const pages = {
   history: [History, 'History · Saraswati Puja IITB'],
   'alumni-connect': [Alumni, 'Alumni Connect · Saraswati Puja IITB'],
   venue: [Venue, 'Venue · Saraswati Puja IITB'],
+  sponsorship: [Sponsorship, 'Sponsorship · Saraswati Puja IITB'],
 };
 
 // Pages are addressed as #schedule, #gallery … so the site works on any static

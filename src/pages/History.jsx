@@ -30,6 +30,8 @@ function timeline(t) {
   });
 }
 
+const toBn = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
 export default function History() {
   const { t, n, isBn } = useSite();
   const items = timeline(t);
@@ -91,12 +93,18 @@ export default function History() {
           <p className="eyebrow">{t('Year by year')}</p>
           <h2 className="h2">{t('The puja through the years')}</h2>
           <p className="hist-sub">{t('From our gallery, magazine and committee records. Years without an entry are ones we have no records of yet.')}</p>
+          <figure className="hist-collage">
+            <div className="hc-scroll" tabIndex={0} aria-label={t('Ma Saraswati through the years')}>
+              <img src="./photos/pratima-collage.jpg" alt={t('A collage of twelve pratimas of Ma Saraswati from past pujas at IIT Bombay, each in a different pandal design')} width="2576" height="644" loading="lazy" />
+            </div>
+            <figcaption><span lang="bn">মায়ের রূপ, বছরে বছরে</span> · {t('Ma Saraswati through the years')}</figcaption>
+          </figure>
           <ol className="hist-tl">
             {items.map((it) => (
               <li key={it.year} className={it.upcoming ? 'is-upcoming' : ''}>
                 <span className="hy">{n(it.year)}</span>
                 <span className="hdot" aria-hidden="true" />
-                <div className="hcard">
+                <div className="hcard" data-yr={toBn(it.year)}>
                   {it.cover && <img src={it.cover.thumb || it.cover.src} alt="" loading="lazy" style={{ objectPosition: it.cover.pos || 'center 35%' }} />}
                   <div>
                     {it.upcoming && <span className="hbadge">{t('This year')}</span>}

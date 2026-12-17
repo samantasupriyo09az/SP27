@@ -38,17 +38,16 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap foot-credits">
-        <p><b>{t('Website built by')}</b> {credits.builtBy.join(t(' and '))}</p>
-        <p>
-          <b>{t('Special thanks')}</b>{' '}
-          {credits.thanks.map((c, i) => (
-            <span key={c.name}>{i > 0 && ' · '}{c.name} <span className="fc-for">({t(`for ${c.for}`)})</span></span>
-          ))}
+        <p className="fc-line">
+          <svg className="fc-quill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 3c-6 1-11 5-13 12l-2 6 2-1c1-3 2-5 4-6 4 0 7-2 8-6-2 1-3 1-5 1 3-1 5-3 6-6z" /></svg>
+          <span className="fc-bn" lang="bn">এই অনলাইন আঙিনার যত্নে</span>
+          <span className="fc-sep" aria-hidden="true">✦</span>
+          <span className="fc-en">{t('Website maintained by')} <span className="fc-names"><b>{credits.maintainedBy[0]}</b> {t('and')} <b>{credits.maintainedBy[1]}</b></span></span>
         </p>
       </div>
       <div className="wrap base">
         <span>© {n(event.year)} {t('Saraswati Puja Committee, IIT Bombay')}</span>
-        <span>{t('Made with love for Ma Saraswati')}</span>
+        <span className="fc-ded" lang="bn">বিদ্যাদায়িনী মায়ের চরণে নিবেদিত 🪷</span>
       </div>
     </footer>
   );

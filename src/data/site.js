@@ -156,7 +156,7 @@ export const magazine = {
 
 export const forms = {
   joinTeam: 'https://forms.gle/32e3BGRRwrBNnXVj6',
-  alumni: 'https://docs.google.com/forms/d/e/1FAIpQLSeLOkagSITxrcQOebH1VlKJw-yORj5pm0BaBftmVqINMaZj2Q/viewform',
+  alumni: 'https://docs.google.com/forms/d/e/1FAIpQLSf1V6_4XB9uqQJqsPUBfb9ewAaQQ9JqRKB6NpXqMp7Ca7yUkg/viewform',
   magazine: 'https://docs.google.com/forms/d/e/1FAIpQLSdKDBAcxfibYYnRyOK6c1GMGziZ_G3s54ijAg7hbcJAaZX5nA/viewform',
   cultural: 'https://docs.google.com/forms/d/e/1FAIpQLSdsDJnK9l-FJb6wuKFksMnTil3dRPFruEOYyqn2By1pfWghNg/viewform',
   // Set to false to reopen cultural registration next year.
@@ -408,6 +408,13 @@ export const memberPhotos = {
   'Shirshendu Laha': './photos/team/shirshendu-laha.jpg',
   'Chandreyee Sarkar': './photos/team/chandreyee-sarkar.jpg',
   'Supriyo Samanta': './photos/team/supriyo-samanta.jpg',
+  'Rajdeep Poulik': './photos/team/rajdeep-poulik.jpg',
+  'Indrashis Gain': './photos/team/indrashis-gain.jpg',
+  'Soumili Dutta': './photos/team/soumili-dutta.jpg',
+  'Swarnila Panigrahi': './photos/team/swarnila-panigrahi.jpg',
+  'Mahima Saha': './photos/team/mahima-saha.jpg',
+  'Milan Khanda': './photos/team/milan-khanda.jpg',
+  'Biswarup Das': './photos/team/biswarup-das.jpg',
   'Prof. Amartya Mukhopadhyay': './photos/team/amartya-mukhopadhyay.jpg',
 };
 
@@ -489,11 +496,27 @@ export const history = {
 
 // Website credits, shown at the bottom of every page.
 export const credits = {
-  builtBy: ['Supriyo Samanta', 'Arko Bisui'],
-  thanks: [
-    { name: 'Somdeep Kundu', for: 'the idea' },
-    { name: 'Anwesha', for: 'design' },
-    { name: 'Swarnila Panigrahi', for: 'music' },
+  maintainedBy: ['Supriyo Samanta', 'Arka Bishui'],
+};
+
+// Sponsorship page. Add a sponsor as { name, logo: './photos/sponsors/<file>.png', url, tier } and it
+// appears on the sponsor wall; while the list is empty the wall invites the first sponsor instead.
+export const sponsorship = {
+  contactName: 'Rajdeep Poulik',
+  sponsors: [],
+  audience: [
+    'Students, faculty and staff of IIT Bombay',
+    'Families living on campus and in Powai',
+    'Alumni who return for the puja every year',
+    'Visitors from across Mumbai’s Bengali community',
+  ],
+  ways: [
+    { icon: 'title', name: 'Title partner', bn: 'প্রধান পৃষ্ঠপোষক', text: 'Your name with the puja’s: on the pandal gate, the stage backdrop, the website and every poster.', perks: ['Logo on the gate and stage', 'Named on stage both evenings', 'Full page in Swar o Lipi'] },
+    { icon: 'bhog', name: 'Bhog partner', bn: 'ভোগ সহযোগী', text: 'Support the khichuri bhog served to thousands on puja day.', perks: ['Banner at the bhog counter', 'Thanked during the bhog', 'Logo on the website'] },
+    { icon: 'stage', name: 'Cultural evening partner', bn: 'সাংস্কৃতিক সন্ধ্যা', text: 'Present one of the two cultural evenings of music, dance and drama.', perks: ['Logo on the stage screen', 'Announced from the stage', 'Logo on the website'] },
+    { icon: 'magazine', name: 'Swar o Lipi advert', bn: 'স্বর ও লিপি', text: 'A page in our Bengali magazine, read on puja day and online all year.', perks: ['Full, half or quarter page', 'Digital edition stays online', 'Shared with alumni'] },
+    { icon: 'stall', name: 'Stall at the venue', bn: 'স্টল', text: 'Meet visitors face to face with a stall in the puja grounds.', perks: ['Space beside the pandal', 'Both puja days', 'Listed on the venue map'] },
+    { icon: 'kind', name: 'In-kind support', bn: 'সামগ্রী সহায়তা', text: 'Flowers, sound and light, printing, food or transport. Every bit helps.', perks: ['Credited on the website', 'Thanked from the stage', 'Any size welcome'] },
   ],
 };
 
@@ -506,5 +529,6 @@ export const nav = [
   { id: 'teams', label: 'Teams' },
   { id: 'history', label: 'History' },
   { id: 'alumni-connect', label: 'Alumni Connect' },
+  { id: 'sponsorship', label: 'Sponsorship' },
   { id: 'venue', label: 'Venue' },
 ];

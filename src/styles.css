@@ -1034,8 +1034,6 @@ details.past[open] summary::after { content: '−'; }
 
 /* Website credits in the footer */
 .foot-credits { display: grid; gap: 4px; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 248, 236, .22); font-size: 15px; }
-.foot-credits b { color: #F6B80F; font-weight: 700; margin-right: 4px; }
-.fc-for { opacity: .8; }
 .foot .wrap.foot-credits { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 36px; margin-top: 0; padding-block: 16px; }
 
 /* Dark theme: the kantha tile, stitched border and alpana rosettes switch from red to gold
@@ -1114,3 +1112,87 @@ details.past[open] summary::after { content: '−'; }
 .team .warli .w-thick { stroke-width: 3.4; }
 :root[data-theme=dark] .team .warli { color: #F3E6CF; opacity: .16; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .team .warli { color: #F3E6CF; opacity: .16; } }
+
+/* ---------- Sponsorship page ---------- */
+.sp-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.sp-intro .lead { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.7; margin: 12px 0 18px; }
+.sp-aud { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sp-aud li { position: relative; padding-left: 26px; }
+.sp-aud li::before { content: ''; position: absolute; left: 4px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--basanti, #F6B80F); box-shadow: 0 0 0 3px rgba(246, 184, 15, .25); }
+.sp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sp-stat { background: var(--panel); border-radius: 18px; padding: 18px 18px 16px; border-top: 4px solid var(--sindoor); }
+.sp-stat b { display: block; font-family: 'Tiro Bangla', serif; font-size: clamp(32px, 3.4vw, 46px); line-height: 1; color: var(--red-ink); }
+.sp-stat span { display: block; margin-top: 6px; font-weight: 600; font-size: 15px; }
+.sp-sub { max-width: 46em; margin: 6px 0 20px; color: var(--muted); }
+.sp-ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19em), 1fr)); gap: 16px; }
+.sp-way { background: var(--panel); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid transparent; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.sp-way:hover { transform: translateY(-3px); border-color: rgba(176, 30, 35, .35); box-shadow: 0 16px 30px -22px rgba(43, 21, 8, .6); }
+.sp-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--sindoor); color: #FCE7A6; }
+.sp-ic svg { width: 26px; height: 26px; }
+.sp-way h3 { font-size: 19px; line-height: 1.3; margin-top: 4px; }
+.sp-way h3 span { display: block; font-size: 15px; font-weight: 500; color: var(--red-ink); }
+.sp-way p { margin: 0; }
+.sp-way ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.sp-way li::before { content: '✦'; color: var(--red-ink); margin-right: 8px; font-size: 11px; }
+.sp-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 14px; margin-top: 16px; }
+.sp-logo { background: #FFFDF7; border-radius: 16px; min-height: 120px; display: grid; place-items: center; gap: 6px; padding: 16px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); }
+.sp-logo img { max-width: 100%; max-height: 72px; object-fit: contain; }
+.sp-logo small { color: var(--muted); font-size: 12px; }
+.sp-empty { margin-top: 14px; border: 2px dashed rgba(176, 30, 35, .35); border-radius: 18px; padding: 26px; text-align: center; }
+.sp-empty p { margin: 0; font-size: 17px; }
+.sp-contact { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 24px; align-items: center; }
+.sp-contact .bn-display { font-family: 'Galada', cursive; font-size: clamp(26px, 3vw, 36px); color: #F6B80F; margin: 0 0 4px; }
+.sp-contact .h2 { color: inherit; }
+.sp-actions { display: grid; gap: 8px; justify-items: start; }
+.sp-actions .sp-mail { color: #FCE7A6; opacity: .9; text-underline-offset: 3px; }
+.sp-actions .sp-mail:hover { color: #F6B80F; opacity: 1; }
+@media (max-width: 860px) { .sp-intro, .sp-contact { grid-template-columns: minmax(0, 1fr); } }
+
+/* Laptop widths: slimmer side margins in the menu bar only, so all ten pages fit without the ☰ button. */
+@media (min-width: 1200px) and (max-width: 1540px) { .top .wrap { padding-inline: max(1.8vw, 16px); } }
+
+/* History timeline: year cards on warm handmade paper instead of plain white. Alternating basanti / rose tints,
+   a faint kantha stitch pattern, a sindoor edge, and the year written large in Bengali as a watermark. */
+.hist-tl .hcard { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(139, 30, 30, .16); border-left: 5px solid #B01E23;
+  background: url('./assets/kantha.svg') right center / 150px 150px repeat, linear-gradient(115deg, #FFF6DC 0%, #FCE7A6 100%); }
+.hist-tl > li:nth-child(even) .hcard { border-left-color: #C9761A;
+  background: url('./assets/kantha.svg') right center / 150px 150px repeat, linear-gradient(115deg, #FFF1E6 0%, #F8D5C2 100%); }
+.hist-tl .hcard::after { content: attr(data-yr); position: absolute; right: 14px; bottom: -14px; z-index: -1; font-family: 'Galada', cursive; font-size: 82px; line-height: 1; color: #8B1E1E; opacity: .1; pointer-events: none; }
+.hist-tl .hcard img { border: 3px solid #FFFDF6; box-shadow: 0 6px 14px -8px rgba(43, 21, 8, .6); }
+.hist-tl .is-upcoming .hcard { border-left-color: #F6B80F; background: url('./assets/kantha.svg') right center / 150px 150px repeat, linear-gradient(115deg, #FFF8EC 0%, #FFE38A 100%); box-shadow: 0 0 0 2px #F6B80F; }
+:root[data-theme=dark] .hist-tl .hcard { border-color: rgba(246, 184, 15, .18); border-left-color: #E04A3A;
+  background: linear-gradient(115deg, rgba(46, 24, 12, .55), rgba(58, 30, 14, .55)), url('./assets/kantha-dark.svg') right center / 150px 150px repeat, linear-gradient(115deg, #2E180C 0%, #3A1E0E 100%); }
+:root[data-theme=dark] .hist-tl > li:nth-child(even) .hcard { border-left-color: #E09A3A; background: linear-gradient(115deg, rgba(43, 22, 15, .55), rgba(61, 28, 22, .55)), url('./assets/kantha-dark.svg') right center / 150px 150px repeat, linear-gradient(115deg, #2B160F 0%, #3D1C16 100%); }
+:root[data-theme=dark] .hist-tl .hcard::after { color: #F6B80F; opacity: .09; }
+:root[data-theme=dark] .hist-tl .hcard img { border-color: #4A2A16; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .hist-tl .hcard { border-color: rgba(246, 184, 15, .18); border-left-color: #E04A3A; background: linear-gradient(115deg, rgba(46, 24, 12, .55), rgba(58, 30, 14, .55)), url('./assets/kantha-dark.svg') right center / 150px 150px repeat, linear-gradient(115deg, #2E180C 0%, #3A1E0E 100%); }
+  :root:not([data-theme=light]) .hist-tl > li:nth-child(even) .hcard { border-left-color: #E09A3A; background: linear-gradient(115deg, rgba(43, 22, 15, .55), rgba(61, 28, 22, .55)), url('./assets/kantha-dark.svg') right center / 150px 150px repeat, linear-gradient(115deg, #2B160F 0%, #3D1C16 100%); }
+  :root:not([data-theme=light]) .hist-tl .hcard::after { color: #F6B80F; opacity: .09; }
+  :root:not([data-theme=light]) .hist-tl .hcard img { border-color: #4A2A16; }
+}
+@media (max-width: 560px) { .hist-tl .hcard::after { font-size: 60px; bottom: -10px; } }
+
+/* History: collage of past pratimas above the timeline. On phones it scrolls sideways so each pratima stays a decent size. */
+.hist-collage { margin: 22px 0 6px; }
+.hist-collage .hc-scroll { border-radius: 18px; overflow: hidden; border: 4px solid #8B1E1E; box-shadow: 0 18px 36px -24px rgba(43, 21, 8, .75); background: #8B1E1E; }
+.hist-collage img { display: block; width: 100%; height: auto; }
+.hist-collage figcaption { margin-top: 10px; text-align: center; font-size: 15px; color: var(--muted); }
+.hist-collage figcaption span { font-family: 'Galada', cursive; font-size: 22px; color: var(--red-ink); }
+@media (max-width: 760px) {
+  .hist-collage .hc-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .hist-collage img { width: 960px; max-width: none; }
+  .hist-collage figcaption::after { content: '  ← swipe →'; font-size: 13px; opacity: .7; }
+}
+
+/* Footer: "maintained by" line, centred between two hairlines, with a quill and a Bengali lead-in. */
+.foot .wrap.foot-credits { justify-content: center; }
+.fc-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin: 0; text-align: center; }
+.fc-quill { width: 22px; height: 22px; fill: #F6B80F; flex: none; transform: rotate(-8deg); }
+.fc-bn { font-family: 'Galada', cursive; font-size: 22px; line-height: 1.2; color: #FFE38A; }
+.fc-sep { color: #F6B80F; font-size: 12px; opacity: .8; }
+.fc-en { font-size: 15px; letter-spacing: .01em; }
+.fc-en b { color: #F6B80F; font-weight: 700; }
+.fc-ded { font-family: 'Galada', cursive; font-size: 19px; color: #FFE38A; }
+.fc-names { white-space: nowrap; }
+@media (max-width: 560px) { .fc-sep { display: none; } .fc-en { display: block; width: 100%; } }
