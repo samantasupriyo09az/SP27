@@ -1196,3 +1196,29 @@ details.past[open] summary::after { content: '−'; }
 .fc-ded { font-family: 'Galada', cursive; font-size: 19px; color: #FFE38A; }
 .fc-names { white-space: nowrap; }
 @media (max-width: 560px) { .fc-sep { display: none; } .fc-en { display: block; width: 100%; } }
+
+
+/* ---------- Sponsorship: tiers + 2025 sponsor wall ---------- */
+.sp-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.sp-tier { position: relative; background: var(--panel); border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; gap: 6px; border-top: 5px solid var(--tier, #C9761A); box-shadow: 0 14px 30px -24px rgba(43, 21, 8, .6); }
+.sp-tier.is-platinum { --tier: #7C8AA0; }
+.sp-tier.is-gold { --tier: #E0A42A; }
+.sp-tier.is-silver { --tier: #9AA3AD; }
+.sp-tier.is-bronze { --tier: #B07238; }
+.sp-medal { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tier); color: #FFF8EC; }
+.sp-medal svg { width: 24px; height: 24px; }
+.sp-tier h3 { font-size: 20px; margin-top: 6px; }
+.sp-tier h3 span { display: block; font-size: 14px; font-weight: 500; color: var(--red-ink); }
+.sp-price { font-family: 'Tiro Bangla', serif; font-size: clamp(24px, 2.2vw, 30px); color: var(--red-ink); margin: 0 0 6px; }
+.sp-tier ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; }
+.sp-tier li { position: relative; padding-left: 20px; }
+.sp-tier li::before { content: '✦'; position: absolute; left: 0; color: var(--tier); font-size: 11px; top: 2px; }
+
+/* 2025 sponsor wall: real ad creatives shown as tiles, with name-only cards for sponsors without a logo. */
+.sp-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-top: 16px; }
+.sp-logo { background: #FFFDF7; border-radius: 16px; min-height: 150px; display: grid; place-items: center; padding: 14px; text-decoration: none; border: 1px solid var(--line); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+a.sp-logo:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgba(43, 21, 8, .6); }
+.sp-logo img { max-width: 100%; max-height: 132px; object-fit: contain; border-radius: 8px; }
+.sp-logo .sp-name { font-family: 'Tiro Bangla', serif; font-size: 22px; color: var(--red-ink); text-align: center; }
+@media (max-width: 860px) { .sp-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .sp-tiers { grid-template-columns: minmax(0, 1fr); } }

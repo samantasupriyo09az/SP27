@@ -408,6 +408,23 @@ const bn = {
   'Pujo 2022': 'পুজো ২০২২',
   'Registration is closed for this year.': 'এ বছরের নাম নথিভুক্তি বন্ধ হয়ে গেছে।',
   'Both evenings have cultural programmes. Registration for performers is closed for this year, but do come and enjoy the evenings with us.': 'দুই সন্ধ্যাতেই সাংস্কৃতিক অনুষ্ঠান থাকছে। এ বছরের শিল্পীদের নাম নথিভুক্তি বন্ধ হয়ে গেছে, তবে সন্ধ্যাগুলো উপভোগ করতে অবশ্যই আসবেন।',
+  'Sponsorship tiers': 'পৃষ্ঠপোষকতার স্তর',
+  'Our 2025 sponsors': 'আমাদের ২০২৫-এর পৃষ্ঠপোষকবৃন্দ',
+  'With gratitude to the partners who made Saraswati Puja 2025 possible.': '২০২৫-এর সরস্বতী পূজা যাঁদের সহযোগিতায় সম্ভব হয়েছিল, তাঁদের প্রতি কৃতজ্ঞতা জানাই।',
+  'Pick a tier, or write to us and we will shape a package around what you would like to support. Every tier carries an advert in our website, e-magazine and printed magazine.': 'একটি স্তর বেছে নিন, অথবা আমাদের লিখুন — আপনি যা সহায়তা করতে চান তা অনুযায়ী আমরা প্যাকেজ সাজিয়ে দেব। প্রতিটি স্তরেই ওয়েবসাইট, ই-পত্রিকা ও মুদ্রিত পত্রিকায় বিজ্ঞাপন থাকে।',
+  'Platinum': 'প্ল্যাটিনাম',
+  'Gold': 'গোল্ড',
+  'Silver': 'সিলভার',
+  'Bronze': 'ব্রোঞ্জ',
+  'Entry gate branding': 'প্রবেশদ্বারে ব্র্যান্ডিং',
+  'Stall, 5 × 10 ft': 'স্টল, ৫ × ১০ ফুট',
+  'Banner, 6 × 8 ft, and a digital standee advert': 'ব্যানার, ৬ × ৮ ফুট, এবং একটি ডিজিটাল স্ট্যান্ডি বিজ্ঞাপন',
+  'Advert in the website, e-magazine and printed magazine': 'ওয়েবসাইট, ই-পত্রিকা ও মুদ্রিত পত্রিকায় বিজ্ঞাপন',
+  'Banner (6 × 8 ft) or a digital standee advert': 'ব্যানার (৬ × ৮ ফুট) অথবা একটি ডিজিটাল স্ট্যান্ডি বিজ্ঞাপন',
+  'Two banners, 6 × 8 ft and 4 × 6 ft': 'দুটি ব্যানার, ৬ × ৮ ও ৪ × ৬ ফুট',
+  'Banner (4 × 6 ft) or a digital standee advert': 'ব্যানার (৪ × ৬ ফুট) অথবা একটি ডিজিটাল স্ট্যান্ডি বিজ্ঞাপন',
+  'Our past sponsors': 'আমাদের পূর্ববর্তী পৃষ্ঠপোষকবৃন্দ',
+  'With gratitude to the partners who have supported Saraswati Puja at IIT Bombay.': 'IIT Bombay-র সরস্বতী পূজায় যাঁরা সহযোগিতা করেছেন, তাঁদের প্রতি কৃতজ্ঞতা জানাই।',
 };
 
 export default bn;

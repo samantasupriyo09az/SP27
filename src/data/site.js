@@ -483,7 +483,12 @@ export const venue = {
 // origin: fill in the story of how the puja began on campus (paragraphs as strings); while empty,
 // the page asks alumni to share what they remember.
 export const history = {
-  origin: [],
+  // Year of the first puja on campus (used in the History intro).
+  founded: { year: 1958 },
+  origin: [
+    'The history of Saraswati Puja at IIT Bombay goes back to the very beginning of the Indian Institute of Technology Bombay, in 1958. The first puja on the campus was started at the staff quarters, and from that beginning it has grown every year with the help and support of the members of the IIT Bombay family.',
+    'Last year more than 5,000 people were involved in making the occasion a great success. Faculty, researchers, academic and non-academic staff and the students of IIT Bombay take part together, making the puja a meeting place for many cultures and giving it the true spirit of community life.',
+  ],
   traditions: [
     { icon: 'pushpanjali', name: 'Pushpanjali', bn: 'পুষ্পাঞ্জলি', text: 'Students, families and faculty offer flowers to Ma together, a few thousand of them on the morning of the puja.' },
     { icon: 'slate', name: 'Hatekhori', bn: 'হাতেখড়ি', text: 'The youngest children of campus write their first letters before Ma.' },
@@ -503,20 +508,30 @@ export const credits = {
 // appears on the sponsor wall; while the list is empty the wall invites the first sponsor instead.
 export const sponsorship = {
   contactName: 'Rajdeep Poulik',
-  sponsors: [],
+  // 2025 sponsors. Add one as { name, logo: './photos/sponsors/<file>.jpg', url }; without a logo the card shows the name.
+  sponsors: [
+    { name: 'Canara Bank', logo: './photos/sponsors/canara-bank.jpg' },
+    { name: 'SBI Mutual Fund', logo: './photos/sponsors/sbi-mutual-fund.jpg' },
+    { name: 'MatLabs', logo: './photos/sponsors/matlabs.svg' },
+    { name: 'Siddhi Lab', logo: './photos/sponsors/siddhi-lab.jpg' },
+    { name: 'Maa Durga Caterers & Sweets', logo: './photos/sponsors/maa-durga-caterers.jpg' },
+    { name: 'Madhumita Paul’s Kolkata Collection', logo: './photos/sponsors/madhumita-paul.jpg' },
+    { name: 'Beads and Threads', logo: './photos/sponsors/beads-and-threads.jpg' },
+    { name: 'Rajkumar Yadav Fast Food Corner', logo: './photos/sponsors/rajkumar-yadav.jpg' },
+    { name: 'A V Print Vision', logo: './photos/sponsors/av-print-vision.jpg' },
+  ],
   audience: [
     'Students, faculty and staff of IIT Bombay',
     'Families living on campus and in Powai',
     'Alumni who return for the puja every year',
     'Visitors from across Mumbai’s Bengali community',
   ],
-  ways: [
-    { icon: 'title', name: 'Title partner', bn: 'প্রধান পৃষ্ঠপোষক', text: 'Your name with the puja’s: on the pandal gate, the stage backdrop, the website and every poster.', perks: ['Logo on the gate and stage', 'Named on stage both evenings', 'Full page in Swar o Lipi'] },
-    { icon: 'bhog', name: 'Bhog partner', bn: 'ভোগ সহযোগী', text: 'Support the khichuri bhog served to thousands on puja day.', perks: ['Banner at the bhog counter', 'Thanked during the bhog', 'Logo on the website'] },
-    { icon: 'stage', name: 'Cultural evening partner', bn: 'সাংস্কৃতিক সন্ধ্যা', text: 'Present one of the two cultural evenings of music, dance and drama.', perks: ['Logo on the stage screen', 'Announced from the stage', 'Logo on the website'] },
-    { icon: 'magazine', name: 'Swar o Lipi advert', bn: 'স্বর ও লিপি', text: 'A page in our Bengali magazine, read on puja day and online all year.', perks: ['Full, half or quarter page', 'Digital edition stays online', 'Shared with alumni'] },
-    { icon: 'stall', name: 'Stall at the venue', bn: 'স্টল', text: 'Meet visitors face to face with a stall in the puja grounds.', perks: ['Space beside the pandal', 'Both puja days', 'Listed on the venue map'] },
-    { icon: 'kind', name: 'In-kind support', bn: 'সামগ্রী সহায়তা', text: 'Flowers, sound and light, printing, food or transport. Every bit helps.', perks: ['Credited on the website', 'Thanked from the stage', 'Any size welcome'] },
+  // Tiers and prices from the committee's sponsorship pitch.
+  tiers: [
+    { name: 'Platinum', bn: 'প্ল্যাটিনাম', price: '₹1,00,000', perks: ['Entry gate branding', 'Stall, 5 × 10 ft', 'Banner, 6 × 8 ft, and a digital standee advert', 'Advert in the website, e-magazine and printed magazine'] },
+    { name: 'Gold', bn: 'গোল্ড', price: '₹75,000', perks: ['Stall, 5 × 10 ft', 'Banner (6 × 8 ft) or a digital standee advert', 'Advert in the website, e-magazine and printed magazine'] },
+    { name: 'Silver', bn: 'সিলভার', price: '₹50,000', perks: ['Two banners, 6 × 8 ft and 4 × 6 ft', 'Advert in the website, e-magazine and printed magazine'] },
+    { name: 'Bronze', bn: 'ব্রোঞ্জ', price: '₹25,000', perks: ['Banner (4 × 6 ft) or a digital standee advert', 'Advert in the website, e-magazine and printed magazine'] },
   ],
 };
 

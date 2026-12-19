@@ -2,20 +2,10 @@ import { PageHead } from '../components/common';
 import { contact, event, lastYear, sponsorship } from '../data/site';
 import { useSite } from '../i18n';
 
-// Small line icons for the ways to partner, drawn to match the site's other icons.
-const icons = {
-  title: <><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" /></>,
-  bhog: <><path d="M3 12h18a9 9 0 0 1-18 0z" /><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4" /></>,
-  stage: <><path d="M3 20h18M5 20V9l7-5 7 5v11" /><circle cx="12" cy="13" r="2.5" /><path d="M12 15.5V20" /></>,
-  magazine: <><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-6" /><path d="M14 8a3 3 0 0 1 3-3h3v12h-3a3 3 0 0 0-3 3" /></>,
-  stall: <><path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z" /><path d="M5 13v7h14v-7" /></>,
-  kind: <><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" /></>,
-};
-
 export default function Sponsorship() {
   const { t } = useSite();
   const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Sponsorship · Saraswati Puja ${event.year}, IIT Bombay`)}`;
-  const { sponsors, ways, audience, contactName } = sponsorship;
+  const { sponsors, tiers, audience, contactName } = sponsorship;
 
   return (
     <>
@@ -43,19 +33,19 @@ export default function Sponsorship() {
         </div>
       </section>
 
-      <section className="band sp-ways-band">
+      <section className="band sp-tiers-band">
         <div className="wrap">
-          <h2 className="h2">{t('Ways to partner')}</h2>
-          <p className="sp-sub">{t('Every partnership can be shaped around what you would like to support. Write to us and we will send the details.')}</p>
-          <div className="sp-ways">
-            {ways.map((w) => (
-              <article className="sp-way" key={w.name}>
-                <span className="sp-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{icons[w.icon]}</svg>
+          <h2 className="h2">{t('Sponsorship tiers')}</h2>
+          <p className="sp-sub">{t('Pick a tier, or write to us and we will shape a package around what you would like to support. Every tier carries an advert in our website, e-magazine and printed magazine.')}</p>
+          <div className="sp-tiers">
+            {tiers.map((tr) => (
+              <article className={`sp-tier is-${tr.name.toLowerCase()}`} key={tr.name}>
+                <span className="sp-medal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="14" r="6" /><path d="M9 8.5 7 2h10l-2 6.5M12 11.5l1 2 2 .3-1.4 1.4.3 2-1.9-1-1.9 1 .3-2L9 13.8l2-.3z" /></svg>
                 </span>
-                <h3>{t(w.name)} <span lang="bn">{w.bn}</span></h3>
-                <p>{t(w.text)}</p>
-                <ul>{w.perks.map((p) => <li key={p}>{t(p)}</li>)}</ul>
+                <h3>{t(tr.name)} <span lang="bn">{tr.bn}</span></h3>
+                <p className="sp-price">{tr.price}</p>
+                <ul>{tr.perks.map((pk) => <li key={pk}>{t(pk)}</li>)}</ul>
               </article>
             ))}
           </div>
@@ -64,21 +54,21 @@ export default function Sponsorship() {
 
       <section className="band">
         <div className="wrap">
-          <h2 className="h2">{t('Our sponsors')}</h2>
-          {sponsors.length > 0 ? (
-            <div className="sp-wall">
-              {sponsors.map((s) => {
-                const inner = <>{s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <b>{s.name}</b>}{s.tier && <small>{t(s.tier)}</small>}</>;
-                return s.url
-                  ? <a className="sp-logo" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{inner}</a>
-                  : <div className="sp-logo" key={s.name}>{inner}</div>;
-              })}
-            </div>
-          ) : (
-            <div className="sp-empty">
-              <p><b>{t('Be the first sponsor of Saraswati Puja {year}.', { year: event.year })}</b> {t('Your logo will appear here, on the pandal and in Swar o Lipi.')}</p>
-            </div>
-          )}
+          <h2 className="h2">{t('Our past sponsors')}</h2>
+          <p className="sp-sub">{t('With gratitude to the partners who have supported Saraswati Puja at IIT Bombay.')}</p>
+          <div className="sp-wall">
+            {sponsors.map((s) => (
+              s.url ? (
+                <a className="sp-logo" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                  {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span className="sp-name">{s.name}</span>}
+                </a>
+              ) : (
+                <div className="sp-logo" key={s.name}>
+                  {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span className="sp-name">{s.name}</span>}
+                </div>
+              )
+            ))}
+          </div>
         </div>
       </section>
 

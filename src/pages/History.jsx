@@ -49,7 +49,7 @@ export default function History() {
             <p className="eyebrow">{t('Saraswati Puja')}</p>
             <h2 className="h2">{t('The goddess of learning, on a campus of learners')}</h2>
             <p>{t('Saraswati Puja falls on Basant Panchami, the first breath of spring. Ma Saraswati is the goddess of knowledge, music and the arts, which makes her puja a festival of students everywhere in Bengal: books and instruments are placed before her, children take their first letters, and everyone dresses in basanti yellow.')}</p>
-            <p>{t('At IIT Bombay the puja is organised every year by the Saraswati Puja Committee, a group of students, faculty and staff. Last year more than 6,000 campus residents and visitors came to the pandal. Our photo archive goes back to {year}.', { year: firstYear })}</p>
+            <p>{t('At IIT Bombay the puja has been celebrated since {founded}, and is organised every year by the Saraswati Puja Committee, a group of students, faculty and staff. Last year more than 6,000 campus residents and visitors came to the pandal. Our photo archive goes back to {year}.', { founded: history.founded.year, year: firstYear })}</p>
           </div>
           <div className="hist-stats">
             <p className="eyebrow">{t('Last year, in numbers')}</p>
@@ -72,7 +72,16 @@ export default function History() {
             <p className="bn-display" lang="bn">শুরুর কথা</p>
             <h2 className="h2">{t('How it began')}</h2>
             {history.origin.length > 0 ? (
-              history.origin.map((para, i) => <p key={i}>{t(para)}</p>)
+              <>
+                {history.origin.map((para, i) => <p key={i}>{t(para)}</p>)}
+                <p className="hist-ask">{t('Were you part of the early years, or do you have old photographs? We would love to hear from you.')}</p>
+                <div className="btns">
+                  {forms.memories
+                    ? <Ext className="btn btn-red" href={forms.memories}>{t('Share your memories')}</Ext>
+                    : <a className="btn btn-red" href={`mailto:${contact.email}?subject=${encodeURIComponent('Memories of Saraswati Puja at IIT Bombay')}`}>{t('Share your memories')}</a>}
+                  <a className="btn btn-line" href="#alumni-connect">{t('Alumni Connect')}</a>
+                </div>
+              </>
             ) : (
               <>
                 <p>{t('We are still putting together the story of the first pujas on campus: who started them, where Ma was first welcomed, and how the celebration grew. If you were part of the early years, or have photographs from them, we would love to hear from you.')}</p>
