@@ -59,11 +59,11 @@ export default function Sponsorship() {
           <div className="sp-wall">
             {sponsors.map((s) => (
               s.url ? (
-                <a className="sp-logo" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                <a className="sp-logo" key={s.name} style={s.bg && { background: s.bg }} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
                   {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span className="sp-name">{s.name}</span>}
                 </a>
               ) : (
-                <div className="sp-logo" key={s.name}>
+                <div className="sp-logo" key={s.name} style={s.bg && { background: s.bg }}>
                   {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span className="sp-name">{s.name}</span>}
                 </div>
               )

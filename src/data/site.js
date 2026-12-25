@@ -386,7 +386,7 @@ export const currentTeam = {
   president: 'Prof. Amartya Mukhopadhyay',
   groups: [
     { role: 'Student General Secretaries', people: ['Supriyo Samanta', 'Mahima Saha'] },
-    { role: 'Finance', people: ['Indrashis Gain', 'Sayak Datta', 'Sumit Garai', 'Milan Khanda', 'Soumitro Mukherjee'] },
+    { role: 'Finance', people: ['Indrashis Gain', 'Sayak Datta', 'Sumit Garai', 'Milan Khanda', 'Soumitro Mukherjee', 'Madhurima Mukhopadhyay'] },
     { role: 'Logistics', people: ['Ayan Pal', 'Shirshendu Laha'] },
     { role: 'Cultural', people: ['Swarnali Bhattacharyya', 'Jiya Sarkar', 'Biswarup Das'] },
     { role: 'Decoration', people: ['Soumili Dutta', 'Chandreyee Sarkar'] },
@@ -508,17 +508,34 @@ export const credits = {
 // appears on the sponsor wall; while the list is empty the wall invites the first sponsor instead.
 export const sponsorship = {
   contactName: 'Rajdeep Poulik',
-  // 2025 sponsors. Add one as { name, logo: './photos/sponsors/<file>.jpg', url }; without a logo the card shows the name.
+  // Past sponsors. Add one as { name, logo: './photos/sponsors/<file>.jpg', url, bg }; url and bg are optional.
+  // bg colours the whole card, for logos made for a dark or coloured ground. Without a logo the card shows the name.
   sponsors: [
     { name: 'Canara Bank', logo: './photos/sponsors/canara-bank.jpg' },
     { name: 'SBI Mutual Fund', logo: './photos/sponsors/sbi-mutual-fund.jpg' },
+    { name: 'Bank of Baroda', logo: './photos/sponsors/bank-of-baroda.jpg', bg: '#FFFFFF' },
+    { name: 'Epsilon Advanced Materials', logo: './photos/sponsors/epsilon.png' },
+    { name: 'Amara Raja', logo: './photos/sponsors/amara-raja.jpg', bg: '#000000' },
     { name: 'MatLabs', logo: './photos/sponsors/matlabs.svg' },
-    { name: 'Siddhi Lab', logo: './photos/sponsors/siddhi-lab.jpg' },
+    { name: 'BioLogic', logo: './photos/sponsors/biologic.png', bg: '#000000' },
+    { name: 'MBraun', logo: './photos/sponsors/mbraun.svg' },
+    { name: 'Chemtek', logo: './photos/sponsors/chemtek.jpg', bg: '#FFFFFF' },
+    { name: 'Siddhi Lab', logo: './photos/sponsors/siddhi-lab.jpg', bg: '#FFFFFF' },
+    { name: 'CBS Publishers & Distributors', logo: './photos/sponsors/cbs-publishers.jpg' },
+    { name: 'boookD.com', logo: './photos/sponsors/boookd.jpg', bg: '#FFFFDE' },
+    { name: 'Chheda Copy Center', logo: './photos/sponsors/chheda-copy-center.jpg', bg: '#FFFFFF' },
+    { name: 'A V Print Vision', logo: './photos/sponsors/av-print-vision.png' },
+    { name: 'Bijoli Grill', logo: './photos/sponsors/bijoli-grill.png', bg: '#808080' },
+    { name: 'Aahare Kolkata', logo: './photos/sponsors/aahare-kolkata.jpg' },
+    { name: 'Calcutta Chronicles', logo: './photos/sponsors/calcutta-chronicles.jpg', bg: '#006F5E' },
+    { name: 'China Valley', logo: './photos/sponsors/china-valley.jpg', bg: '#3C3D3F' },
     { name: 'Maa Durga Caterers & Sweets', logo: './photos/sponsors/maa-durga-caterers.jpg' },
+    { name: 'Pooja Bengali Sweets', logo: './photos/sponsors/pooja-bengali-sweets.jpg', bg: '#FFFFFF' },
+    { name: 'Powai Sweet & Milk Centre', logo: './photos/sponsors/powai-sweet.jpg' },
+    { name: 'Rajkumar Yadav Fast Food Corner', logo: './photos/sponsors/rajkumar-yadav.jpg' },
+    { name: 'Akriti, Kolkata Handloom & Handicrafts', logo: './photos/sponsors/akriti.jpg', bg: '#FFFFFF' },
     { name: 'Madhumita Paul’s Kolkata Collection', logo: './photos/sponsors/madhumita-paul.jpg' },
     { name: 'Beads and Threads', logo: './photos/sponsors/beads-and-threads.jpg' },
-    { name: 'Rajkumar Yadav Fast Food Corner', logo: './photos/sponsors/rajkumar-yadav.jpg' },
-    { name: 'A V Print Vision', logo: './photos/sponsors/av-print-vision.jpg' },
   ],
   audience: [
     'Students, faculty and staff of IIT Bombay',

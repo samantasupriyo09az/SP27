@@ -844,7 +844,7 @@ details.past[open] summary::after { content: '−'; }
 @media (prefers-reduced-motion: reduce) { .cult-dialog[open] { animation: none; } .cult-times button:hover { transform: none; } }
 
 /* Schedule page banner photo (veena, swan, lotus, marigold garlands). Title sits on the plain gold at left. */
-.phead.photo-banner { background: linear-gradient(90deg, rgba(232, 176, 70, .55) 0%, rgba(232, 176, 70, .35) 45%, rgba(232, 176, 70, 0) 62%), url('./assets/photos/schedule-banner.webp') right center / cover no-repeat, #E2A944; color: #2B1508; }
+.phead.photo-banner { background: linear-gradient(118deg, rgba(234, 142, 36, .78) 0%, rgba(240, 178, 66, .48) 34%, rgba(232, 176, 70, .12) 55%, rgba(232, 176, 70, 0) 66%), linear-gradient(to top, rgba(176, 30, 35, .20) 0%, rgba(232, 176, 70, 0) 44%), url('./assets/photos/schedule-banner.webp') right center / cover no-repeat, #E2A944; color: #2B1508; }
 /* Same height as the other pages' banners (their round mark plus padding). */
 .phead.photo-banner .wrap { grid-template-columns: minmax(0, 1fr); min-height: calc(clamp(110px, 16vw, 200px) + 2 * clamp(28px, 4vw, 52px)); }
 .phead.photo-banner .wrap > div { max-width: min(640px, 50vw); padding-left: clamp(0px, 4vw, 70px); }
@@ -854,15 +854,47 @@ details.past[open] summary::after { content: '−'; }
 .phead.photo-banner h1, .phead.photo-banner p { text-shadow: 0 1px 10px rgba(255, 236, 180, .55); }
 @media (min-width: 761px) and (max-width: 1180px) {
   /* Tablets and small laptops: the veena sits under the title, so the left side fades to gold. */
-  .phead.photo-banner { background: linear-gradient(90deg, rgba(232, 176, 70, .92) 0%, rgba(232, 176, 70, .78) 40%, rgba(232, 176, 70, 0) 72%), url('./assets/photos/schedule-banner.webp') right center / cover no-repeat, #E3A93F; }
+  .phead.photo-banner { background: linear-gradient(118deg, rgba(234, 142, 36, .95) 0%, rgba(240, 178, 66, .82) 38%, rgba(232, 176, 70, .22) 68%, rgba(232, 176, 70, 0) 78%), linear-gradient(to top, rgba(176, 30, 35, .20) 0%, rgba(232, 176, 70, 0) 46%), url('./assets/photos/schedule-banner.webp') right center / cover no-repeat, #E3A93F; }
   .phead.photo-banner .wrap > div { max-width: 68%; padding-left: 0; }
 }
 @media (max-width: 760px) {
   /* Phones: the picture fills the banner behind the text; a soft gold fade keeps the words readable. */
-  .phead.photo-banner { background: linear-gradient(to bottom, rgba(232, 176, 70, .82) 0%, rgba(232, 176, 70, .55) 55%, rgba(232, 176, 70, .15) 100%), url('./assets/photos/schedule-banner.webp') 78% bottom / cover no-repeat, #E3A93F; }
+  .phead.photo-banner { background: linear-gradient(to bottom, rgba(234, 142, 36, .86) 0%, rgba(232, 176, 70, .52) 52%, rgba(176, 30, 35, .30) 100%), url('./assets/photos/schedule-banner.webp') 78% bottom / cover no-repeat, #E3A93F; }
   .phead.photo-banner .wrap { align-items: center; }
   .phead.photo-banner .wrap > div { max-width: none; padding-left: 0; }
   .phead.photo-banner .bn-display, .phead.photo-banner h1, .phead.photo-banner p { text-shadow: 0 1px 2px rgba(255, 240, 200, .9), 0 0 16px rgba(255, 230, 170, .9); }
+}
+
+/* Dark theme: the red veena illustration with cream text. */
+:root[data-theme=dark] .phead.photo-banner { color: #FFF8EC;
+  background: linear-gradient(118deg, rgba(150, 8, 14, .82) 0%, rgba(120, 8, 12, .46) 34%, rgba(120, 8, 12, .12) 55%, rgba(120, 8, 12, 0) 66%), linear-gradient(to top, rgba(40, 2, 4, .38) 0%, rgba(120, 8, 12, 0) 46%), url('./assets/photos/schedule-banner-dark.webp') right center / cover no-repeat, #A5090D; }
+:root[data-theme=dark] .phead.photo-banner .bn-display { color: #FFE38A; }
+:root[data-theme=dark] .phead.photo-banner h1, :root[data-theme=dark] .phead.photo-banner p { color: #FFF8EC; text-shadow: 0 1px 12px rgba(60, 4, 6, .7); }
+@media (min-width: 761px) and (max-width: 1180px) {
+  :root[data-theme=dark] .phead.photo-banner { background: linear-gradient(118deg, rgba(150, 8, 14, .96) 0%, rgba(120, 8, 12, .82) 38%, rgba(120, 8, 12, .2) 68%, rgba(120, 8, 12, 0) 78%), linear-gradient(to top, rgba(40, 2, 4, .38) 0%, rgba(120, 8, 12, 0) 46%), url('./assets/photos/schedule-banner-dark.webp') right center / cover no-repeat, #A5090D; }
+}
+@media (max-width: 760px) {
+  :root[data-theme=dark] .phead.photo-banner { background: linear-gradient(to bottom, rgba(150, 8, 14, .88) 0%, rgba(120, 8, 12, .55) 52%, rgba(40, 2, 4, .42) 100%), url('./assets/photos/schedule-banner-dark.webp') 78% bottom / cover no-repeat, #A5090D; }
+  :root[data-theme=dark] .phead.photo-banner .bn-display, :root[data-theme=dark] .phead.photo-banner h1, :root[data-theme=dark] .phead.photo-banner p { text-shadow: 0 1px 3px rgba(40, 2, 4, .85), 0 0 16px rgba(60, 4, 6, .7); }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .phead.photo-banner { color: #FFF8EC;
+    background: linear-gradient(118deg, rgba(150, 8, 14, .82) 0%, rgba(120, 8, 12, .46) 34%, rgba(120, 8, 12, .12) 55%, rgba(120, 8, 12, 0) 66%), linear-gradient(to top, rgba(40, 2, 4, .38) 0%, rgba(120, 8, 12, 0) 46%), url('./assets/photos/schedule-banner-dark.webp') right center / cover no-repeat, #A5090D; }
+  :root:not([data-theme=light]) .phead.photo-banner .bn-display { color: #FFE38A; }
+  :root:not([data-theme=light]) .phead.photo-banner h1, :root:not([data-theme=light]) .phead.photo-banner p { color: #FFF8EC; text-shadow: 0 1px 12px rgba(60, 4, 6, .7); }
+}
+@media (prefers-color-scheme: dark) and (min-width: 761px) and (max-width: 1180px) {
+  :root:not([data-theme=light]) .phead.photo-banner { background: linear-gradient(118deg, rgba(150, 8, 14, .96) 0%, rgba(120, 8, 12, .82) 38%, rgba(120, 8, 12, .2) 68%, rgba(120, 8, 12, 0) 78%), linear-gradient(to top, rgba(40, 2, 4, .38) 0%, rgba(120, 8, 12, 0) 46%), url('./assets/photos/schedule-banner-dark.webp') right center / cover no-repeat, #A5090D; }
+}
+@media (prefers-color-scheme: dark) and (max-width: 760px) {
+  :root:not([data-theme=light]) .phead.photo-banner { background: linear-gradient(to bottom, rgba(150, 8, 14, .88) 0%, rgba(120, 8, 12, .55) 52%, rgba(40, 2, 4, .42) 100%), url('./assets/photos/schedule-banner-dark.webp') 78% bottom / cover no-repeat, #A5090D; }
+  :root:not([data-theme=light]) .phead.photo-banner .bn-display, :root:not([data-theme=light]) .phead.photo-banner h1, :root:not([data-theme=light]) .phead.photo-banner p { text-shadow: 0 1px 3px rgba(40, 2, 4, .85), 0 0 16px rgba(60, 4, 6, .7); }
+}
+
+/* Laptop and desktop: every inner-page banner is the same height, whatever the title length,
+   so they all match (the text is centred, so long titles like History and Magazine don't make it taller). */
+@media (min-width: 1181px) {
+  .phead.photo-banner .wrap { min-height: 0; height: clamp(300px, 16vw, 340px); align-items: center; padding-block: 10px; }
 }
 
 /* Gallery: photo credit and link to the full album */
@@ -1215,10 +1247,12 @@ details.past[open] summary::after { content: '−'; }
 .sp-tier li::before { content: '✦'; position: absolute; left: 0; color: var(--tier); font-size: 11px; top: 2px; }
 
 /* 2025 sponsor wall: real ad creatives shown as tiles, with name-only cards for sponsors without a logo. */
-.sp-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-top: 16px; }
+.sp-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-top: 16px; }
+@media (max-width: 520px) { .sp-wall { grid-template-columns: 1fr 1fr; gap: 10px; } .sp-wall .sp-logo { min-height: 124px; padding: 10px; } .sp-wall .sp-logo:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .sp-logo { background: #FFFDF7; border-radius: 16px; min-height: 150px; display: grid; place-items: center; padding: 14px; text-decoration: none; border: 1px solid var(--line); overflow: hidden; transition: transform .2s, box-shadow .2s; }
 a.sp-logo:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgba(43, 21, 8, .6); }
 .sp-logo img { max-width: 100%; max-height: 132px; object-fit: contain; border-radius: 8px; }
+.sp-logo img[src$='.png'], .sp-logo img[src$='.svg'], .sp-logo[style] img { border-radius: 0; }
 .sp-logo .sp-name { font-family: 'Tiro Bangla', serif; font-size: 22px; color: var(--red-ink); text-align: center; }
 @media (max-width: 860px) { .sp-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .sp-tiers { grid-template-columns: minmax(0, 1fr); } }
