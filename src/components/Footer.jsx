@@ -46,7 +46,7 @@ export default function Footer() {
         </p>
       </div>
       <div className="wrap base">
-        <span>© {n(event.year)} {t('Saraswati Puja Committee, IIT Bombay')}</span>
+        <span>©  {n(event.year)} {t('Saraswati Puja Committee, IIT Bombay')}</span>
         <span className="fc-ded" lang="bn">বিদ্যাদায়িনী মায়ের চরণে নিবেদিত 🪷</span>
       </div>
     </footer>
