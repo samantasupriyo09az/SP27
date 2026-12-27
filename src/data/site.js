@@ -386,7 +386,7 @@ export const currentTeam = {
   president: 'Prof. Amartya Mukhopadhyay',
   groups: [
     { role: 'Student General Secretaries', people: ['Supriyo Samanta', 'Mahima Saha'] },
-    { role: 'Finance', people: ['Indrashis Gain', 'Sayak Datta', 'Sumit Garai', 'Milan Khanda', 'Soumitro Mukherjee', 'Madhurima Mukhopadhyay'] },
+    { role: 'Finance', people: ['Indrashis Gain', 'Sayak Datta', 'Sumit Garai', 'Milan Khanda', 'Soumitro Mukherjee'] },
     { role: 'Logistics', people: ['Ayan Pal', 'Shirshendu Laha'] },
     { role: 'Cultural', people: ['Swarnali Bhattacharyya', 'Jiya Sarkar', 'Biswarup Das'] },
     { role: 'Decoration', people: ['Soumili Dutta', 'Chandreyee Sarkar'] },
