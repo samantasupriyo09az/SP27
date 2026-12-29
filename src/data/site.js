@@ -145,12 +145,14 @@ export const magazine = {
   nameEn: 'Swar o Lipi',
   site: 'https://www.swarolipi.com/',
   editor: 'Swarnila Panigrahi',
+  // This year's theme: main line and second line.
+  theme: ['Through the Shades of Life', 'Stories Beyond the Surface'],
   editions: [
     { n: '1st', year: 2023, text: 'The inaugural edition, born with the puja’s cultural festival.' },
     { n: '2nd', year: 2024, text: 'The second edition.' },
     { n: '3rd', year: 2025, text: 'Released digitally on puja day.' },
     { n: '4th', year: 2026, text: 'Theme “যা ইচ্ছে তাই” — anything you like. Released 23 January 2026.' },
-    { n: '5th', year: 2027, text: 'Launching on puja day, 11 February 2027. Submissions open until 10 January 2027.', current: true },
+    { n: '5th', year: 2027, text: 'Theme “Through the Shades of Life: Stories Beyond the Surface”. Launching on puja day, 11 February 2027. Submissions open until 10 January 2027.', current: true },
   ],
 };
 

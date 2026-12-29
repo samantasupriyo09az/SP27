@@ -32,6 +32,13 @@ export default function Magazine() {
           <div className="mag-copy">
             <p className="kicker">{t('5th edition · launches on puja day')}</p>
             <h2 lang="bn">লিখুন, আঁকুন</h2>
+            {magazine.theme && (
+              <p className="mag-theme">
+                <span>{t('This year’s theme')}</span>
+                <b>{magazine.theme[0]}<i>: </i></b>
+                <em>{magazine.theme[1]}</em>
+              </p>
+            )}
             <p className="body">{t('Students, faculty, staff, families and alumni can all contribute — in Bengali, English or any language you dream in.')}</p>
             <p className="mag-deadline"><span>{t('Submissions open')}</span><b>{t('Last date: 10 January 2027')}</b></p>
             <div className="btns">
