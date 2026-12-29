@@ -385,7 +385,7 @@ export const currentTeam = {
   year: 2027,
   president: 'Prof. Amartya Mukhopadhyay',
   groups: [
-    { role: 'Student General Secretaries', people: ['Supriyo Samanta', 'Mahima Saha'] },
+    { role: 'Student General Secretaries', people: ['Mahima Saha', 'Supriyo Samanta'] },
     { role: 'Finance', people: ['Indrashis Gain', 'Sayak Datta', 'Sumit Garai', 'Milan Khanda', 'Soumitro Mukherjee'] },
     { role: 'Logistics', people: ['Ayan Pal', 'Shirshendu Laha'] },
     { role: 'Cultural', people: ['Swarnali Bhattacharyya', 'Jiya Sarkar', 'Biswarup Das'] },

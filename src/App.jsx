@@ -23,6 +23,7 @@ const pages = {
   teams: [Teams, 'Teams · Saraswati Puja IITB'],
   history: [History, 'History · Saraswati Puja IITB'],
   'alumni-connect': [Alumni, 'Alumni Connect · Saraswati Puja IITB'],
+  donate: [Alumni, 'Donate · Saraswati Puja IITB'], // the Alumni Connect page, opened at the UPI box
   venue: [Venue, 'Venue · Saraswati Puja IITB'],
   sponsorship: [Sponsorship, 'Sponsorship · Saraswati Puja IITB'],
 };
@@ -49,6 +50,13 @@ export default function App() {
 
   const [Page, title] = pages[route];
   const shownTitle = route === 'home' ? t('Saraswati Puja IITB') : `${t(title.split(' · ')[0])} · ${t('Saraswati Puja IITB')}`;
+  useEffect(() => {
+    if (route !== 'donate') return undefined;
+    const go = () => document.getElementById('donate-box')?.scrollIntoView({ block: 'center' });
+    go();
+    const id = setTimeout(go, 350); // once more after fonts settle
+    return () => clearTimeout(id);
+  }, [route]);
   useEffect(() => { document.title = shownTitle; }, [shownTitle]);
 
   return (

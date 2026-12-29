@@ -29,7 +29,7 @@ export default function Alumni() {
             {forms.culturalClosed
               ? <div className="action is-closed" aria-disabled="true"><b>{t('Cultural participation')} <em className="tag closed">{t('Closed')}</em></b><span>{t('Registration is closed for this year.')}</span></div>
               : <Ext className="action" href={forms.cultural}><b>{t('Cultural participation')}</b><span>{t('Songs, poems or reminiscences on stage')}</span></Ext>}
-            <div className="panel">
+            <div className="panel" id="donate-box">
               <h2 className="h2" style={{ fontSize: 28, marginBottom: 6 }}>{t('Donate')}</h2>
               <UpiBox />
             </div>

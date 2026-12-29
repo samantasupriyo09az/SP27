@@ -22,7 +22,7 @@ export default function Footer() {
           <h3>{t('Write to us')}</h3>
           <ul>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><a href={`mailto:${contact.magazineEmail}`}>{contact.magazineEmail}</a> ({t('magazine')})</li>
+            <li> {t('magazine:')} <a href={`mailto:${contact.magazineEmail}`}>{contact.magazineEmail}</a></li>
           </ul>
           <h3 style={{ marginTop: 14 }}>{t('Follow')}</h3>
           <ul>
@@ -46,7 +46,8 @@ export default function Footer() {
         </p>
       </div>
       <div className="wrap base">
-        <span>© {n(event.year)} {t('Saraswati Puja Committee, IIT Bombay')}</span>
+        <span>Credit: {n(event.year)} {t('Saraswati Puja Committee, IIT Bombay')}</span>
+        <span>For previous website credits:  {t('Saraswati Puja Committee, IIT Bombay')}</span>
         <span className="fc-ded" lang="bn">বিদ্যাদায়িনী মায়ের চরণে নিবেদিত 🪷</span>
       </div>
     </footer>

@@ -1256,3 +1256,20 @@ a.sp-logo:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgb
 .sp-logo .sp-name { font-family: 'Tiro Bangla', serif; font-size: 22px; color: var(--red-ink); text-align: center; }
 @media (max-width: 860px) { .sp-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .sp-tiers { grid-template-columns: minmax(0, 1fr); } }
+
+/* Donate button in the menu bar, beside "Be part of our team" */
+.top .donate-btn { flex: none; white-space: nowrap; font-size: 16px; padding-inline: 18px; background: transparent; color: var(--ld-3); border-color: currentColor; }
+.top a.donate-btn:hover { background: var(--sindoor); border-color: var(--sindoor); color: var(--alpana); }
+.donate-link { display: none; }
+.top.collapsed a.donate-btn { min-height: 42px; padding: 6px 16px; margin-left: auto; }
+/* Laptop: slightly tighter spacing so the whole menu and both buttons stay on one line */
+@media (min-width: 1300px) and (max-width: 1500px) {
+  .top:not(.collapsed) .navlinks a, .top-measure .navlinks a { font-size: 14px; padding-inline: 5px; }
+  .top .top-cta, .top-measure .m-cta, .top:not(.collapsed) .donate-btn { font-size: 15px; padding-inline: 14px; }
+}
+/* Very small phones: Donate moves into the menu */
+@media (max-width: 350px) {
+  .top a.donate-btn { display: none; }
+  .top.collapsed .navlinks.open .donate-link { display: block; grid-column: 1 / -1; text-align: center; font-weight: 700; border: 2px solid currentColor; }
+}
+#donate-box { scroll-margin-top: 110px; }

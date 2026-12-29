@@ -132,6 +132,9 @@ function TopCountdown({ route }) {
   );
 }
 
+// #donate opens the Alumni Connect page at the UPI box. This covers a second click while already there.
+const toDonate = () => document.getElementById('donate-box')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+
 export default function Header({ route }) {
   const { t, lang } = useSite();
   const [open, setOpen] = useState(false);
@@ -176,6 +179,7 @@ export default function Header({ route }) {
             <span className="brand"><span className="brand-logo" /><span><b>সরস্বতী পূজা</b><small>IIT Bombay</small></span></span>
             <span className="navlinks">{nav.map((n) => <a key={n.id}>{t(n.label)}</a>)}</span>
             <span className="prefs compact">{LANG_SWITCH && <span className="pref-btn">বাং</span>}<span className="pref-btn">{icons.light}</span></span>
+            <span className="btn m-cta donate-btn">{t('Donate')}</span>
             <span className="btn btn-red m-cta">{t('Be part of our team')}</span>
           </div>
 
@@ -189,11 +193,13 @@ export default function Header({ route }) {
           <nav aria-label={t('Main')}>
             <div className={open ? 'navlinks open' : 'navlinks'} id="navlinks">
               {links}
+              <a className="donate-link" href="#donate" onClick={() => { setOpen(false); toDonate(); }}>{t('Donate')}</a>
               <Ext className="join-link" href={forms.joinTeam}>{t('Be part of our team')}</Ext>
               {collapsed && <Prefs inMenu />}
             </div>
           </nav>
           {!collapsed && <Prefs />}
+          <a className="btn donate-btn" href="#donate" onClick={toDonate}>{t('Donate')}</a>
           <Ext className="btn btn-red top-cta" href={forms.joinTeam}>{t('Be part of our team')}</Ext>
           <button
             type="button"
