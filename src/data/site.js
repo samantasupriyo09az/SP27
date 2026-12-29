@@ -394,13 +394,14 @@ export const currentTeam = {
     { role: 'Decoration', people: ['Soumili Dutta', 'Chandreyee Sarkar'] },
     { role: 'Magazine · Swar o Lipi', people: ['Swarnila Panigrahi'] },
     { role: 'Sponsorship', people: ['Rajdeep Poulik'] },
-    { role: 'Website', people: ['Supriyo Samanta'] },
+    { role: 'Website', people: ['Supriyo Samanta', 'Arka Bisui'] },
   ],
 };
 
 // Committee portraits shown before each name on the Teams page. Anyone not listed gets their initials.
 // To add one: put a square photo in public/photos/team/ and add the name here exactly as it is spelled above.
 export const memberPhotos = {
+  'Arka Bisui': './photos/team/arka-bisui.jpg',
   'Jiya Sarkar': './photos/team/jiya-sarkar.jpg',
   'Soumitro Mukherjee': './photos/team/soumitro-mukherjee.jpg',
   'Sumit Garai': './photos/team/sumit-garai.jpg',
@@ -503,7 +504,7 @@ export const history = {
 
 // Website credits, shown at the bottom of every page.
 export const credits = {
-  maintainedBy: ['Supriyo Samanta', 'Arka Bishui'],
+  maintainedBy: ['Supriyo Samanta', 'Arka Bisui'],
 };
 
 // Sponsorship page. Add a sponsor as { name, logo: './photos/sponsors/<file>.png', url, tier } and it
