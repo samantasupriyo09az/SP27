@@ -19,7 +19,7 @@ export default function Magazine() {
                 <div className="y">{n(e.year)}</div>
                 <b>{t(`${e.n} edition`)}{e.current ? ` · ${t('this year')}` : ''}</b>
                 <p>{t(e.text)}</p>
-                {e.link && <Ext href={e.link}>{t('Read it')} →</Ext>}
+                {e.link && <Ext className="btn ed-read" href={e.link} aria-label={`${t('Read it')}: ${n(e.year)}`}>{t('Read it')} →</Ext>}
               </li>
             ))}
           </ol>
@@ -40,7 +40,7 @@ export default function Magazine() {
               </p>
             )}
             <p className="body">{t('Students, faculty, staff, families and alumni can all contribute — in Bengali, English or any language you dream in.')}</p>
-            <p className="mag-deadline"><span>{t('Submissions open')}</span><b>{t('Last date: 10 January 2027')}</b></p>
+            <p className="mag-deadline"><span>{t('Submissions open')}</span><b>{t('Last date: 15 January 2027')}</b></p>
             <div className="btns">
               <Ext className="btn btn-gold hero-cta" href={forms.magazine}>{t('Submit your work')}</Ext>
               <Ext className="btn mag-ghost" href={magazine.site}>{t('Visit swarolipi.com')}</Ext>

@@ -62,6 +62,12 @@ export function UpiBox() {
   }
   return (
     <div className="upi">
+      {contact.upiQr && (
+        <figure className="upi-qr">
+          <img src={contact.upiQr} width="190" height="190" alt={t('QR code to donate by UPI to the Saraswati Puja Committee')} />
+          <figcaption><b>{t('Scan to donate')}</b><span>{t('To donate please scan this QR code. The name shown should be SARASWATI PUJA COMMITTEE.')}</span></figcaption>
+        </figure>
+      )}
       <span>{t('UPI ID')}</span>
       <code>{contact.upi}</code>
       <button type="button" className="copy" onClick={copy}>{copied || t('Copy')}</button>

@@ -19,6 +19,7 @@ export const contact = {
   instagram: { handle: '@saraswatipuja_iitbombay', url: 'https://www.instagram.com/saraswatipuja_iitbombay' },
   facebook: { handle: 'Saraswati.Puja.iitb', url: 'https://www.facebook.com/Saraswati.Puja.iitb' },
   upi: '2724101083768@canara',
+  upiQr: './photos/donate-qr.png', // the bank's QR for the same UPI ID
 };
 
 export const mantra = {
@@ -41,7 +42,7 @@ export const announcements = [
     id: 'magazine-5',
     kind: 'Magazine',
     date: '2026-12-14',
-    when: 'Last date: 10 January 2027',
+    when: 'Last date: 15 January 2027',
     title: 'Swar o Lipi, 5th edition — call for submissions',
     body: 'Send your stories, poems, memories and art for this year’s edition.',
     link: { label: 'Submit on Google Forms', url: 'https://forms.gle/pGQW2GQxMcrTMGZMA' },
@@ -148,11 +149,11 @@ export const magazine = {
   // This year's theme: main line and second line.
   theme: ['Through the Shades of Life', 'Stories Beyond the Surface'],
   editions: [
-    { n: '1st', year: 2023, text: 'The inaugural edition, born with the puja’s cultural festival.' },
-    { n: '2nd', year: 2024, text: 'The second edition.' },
-    { n: '3rd', year: 2025, text: 'Released digitally on puja day.' },
-    { n: '4th', year: 2026, text: 'Theme “যা ইচ্ছে তাই” — anything you like. Released 23 January 2026.' },
-    { n: '5th', year: 2027, text: 'Theme “Through the Shades of Life: Stories Beyond the Surface”. Launching on puja day, 11 February 2027. Submissions open until 10 January 2027.', current: true },
+    { n: '1st', year: 2023, text: 'The inaugural edition, born with the puja’s cultural festival.', link: 'https://www.swarolipi.com/magazine-2023' },
+    { n: '2nd', year: 2024, text: 'The second edition.', link: 'https://www.swarolipi.com/magazine-2024' },
+    { n: '3rd', year: 2025, text: 'Released digitally on puja day.', link: 'https://www.swarolipi.com/magazine-2025' },
+    { n: '4th', year: 2026, text: 'Theme “যা ইচ্ছে তাই” — anything you like. Released 23 January 2026.', link: 'https://www.swarolipi.com/magazine' },
+    { n: '5th', year: 2027, text: 'Theme “Through the Shades of Life: Stories Beyond the Surface”. Launching on puja day, 11 February 2027. Submissions open until 15 January 2027.', current: true },
   ],
 };
 
